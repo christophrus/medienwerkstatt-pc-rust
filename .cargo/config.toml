@@ -1,0 +1,2 @@
+[alias]
+werkzeug = "run --quiet --package werkzeuge --bin werkzeug --"

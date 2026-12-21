@@ -1,0 +1,1556 @@
+{
+ "sprechtexte": {
+  "q0": [
+   {
+    "figur": "klaus",
+    "text": "Hallo {name}! Stell dir vor: Wir machen eine Ausstellung mit den Fotos vom Sommerfest. Und ich soll das am Computer vorbereiten. Ich hab aber noch nie an so einem Ding gesessen!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Keine Sorge, Klaus. Wir lernen das ganz in Ruhe zusammen, Schritt für Schritt. {name} hilft uns dabei. Hier kann nichts kaputtgehen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Hallo {name}! Das hier ist ein dunkler Ausstellungsraum. Mit der Maus machen wir ihn gleich hell. Hier kann nichts kaputtgehen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich traue mich kaum, die Maus anzufassen. Muss ich da fest drücken?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Leg die Hand auf die Maus. Du musst nichts drücken. Schieb die Maus einfach ein Stück über den Tisch."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Maus liegt flach auf dem Tisch. Schieb sie langsam nach links oder rechts. Dann bewegt sich der kleine Pfeil auf dem Bildschirm."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Schau, wo ich war, wird es hell! Ich male mit Licht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima, der Zeiger bewegt sich! Fahr jetzt im ganzen Raum herum. Wo der Zeiger war, wird es hell."
+   },
+   {
+    "figur": "ilona",
+    "text": "Wird der Platz auf dem Tisch knapp? Heb die Maus kurz an, setz sie woanders flach wieder ab und schieb weiter."
+   },
+   {
+    "figur": "ilona",
+    "text": "Wunderbar! Der ganze Raum ist hell. Du hast den Zeiger über den Bildschirm geführt."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das war gar nicht schwer. Und jetzt sieht der Raum richtig schön aus!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Schau mal, da hängen Bilder an der Wand! Ob etwas passiert, wenn man mit dem Zeiger darauf zeigt?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Zeiger kann auf Dinge zeigen. Hier sind vier große Bilder. Wenn du mit dem Zeiger darauf zeigst, freuen sie sich."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ob die Sonne etwas macht, wenn ich nur hinzeige?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig mit dem Zeiger auf die Sonne. Du musst nicht klicken, nur hinzeigen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schieb die Maus, bis die Spitze vom Pfeil mitten auf der Sonne liegt. Wird der Platz auf dem Tisch knapp? Heb die Maus kurz an und setz sie woanders wieder ab."
+   },
+   {
+    "figur": "klaus",
+    "text": "Sie hat sich richtig gefreut! Ich glaube, die Bilder mögen uns."
+   },
+   {
+    "figur": "ilona",
+    "text": "Sehr gut, die Sonne hat gewackelt! Zeig jetzt auf die Blume."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Blume ist das rosa Bild. Führ den Zeiger langsam dorthin."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt fehlen noch das Haus und die Katze. Zeig auf beide."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Haus ist unten links, die Katze unten rechts. Du kannst dir Zeit lassen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima! Du hast auf alle vier Bilder gezeigt. Alle haben einen goldenen Stern."
+   },
+   {
+    "figur": "klaus",
+    "text": "Zeigen kann ich jetzt auch!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Jetzt weiß ich, wie man zeigt. Aber da schweben Ballons herum. Wie bekommen wir die weg? Vielleicht mit einem Klick?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt lernen wir klicken. Das heißt: Mit dem Zeiger auf etwas zeigen und dann die linke Maustaste einmal kurz drücken. Die linke Taste ist die linke der beiden vorne an der Maus."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich will die Ballons platzen lassen! Aber ganz ohne Knall, oder?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf einen Ballon und drück einmal kurz die linke Maustaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Maus hat zwei Tasten. Nimm die linke. Drück sie kurz herunter und lass sofort wieder los. Wenn du danebenklickst, passiert nichts."
+   },
+   {
+    "figur": "klaus",
+    "text": "Plopp! Das Konfetti ist schön. Ich mach auch mit!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Ballon ist zu Konfetti geworden. Mach so weiter, bis vier Ballons weg sind."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig mitten auf den Ballon und klick einmal mit links. Ein neuer Ballon kommt von selbst."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch, ich hab daneben geklickt. Macht nichts, noch mal!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Ballons werden kleiner. Du schaffst die letzten vier auch. Lass dir Zeit."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig genau auf den Ballon, bevor du klickst. Klappt es nicht gleich, versuch es einfach noch einmal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Geschafft, alle Ballons sind weg! Du kannst jetzt klicken. Das ist der wichtigste Schritt am Computer."
+   },
+   {
+    "figur": "klaus",
+    "text": "Im Ausstellungsraum ist jetzt Licht an. Das haben wir zusammen gemacht!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Klicken kann ich jetzt! In meiner Fundkiste liegen Pakete. Die gehen aber nicht auf, wenn ich nur einmal klicke. Ilona, was nun?"
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich kann die Maus bewegen und klicken! Schau mal, im Ausstellungsraum ist jetzt Licht an."
+   },
+   {
+    "figur": "klaus",
+    "text": "Geschafft! Ein neues Stück für die Ausstellung: Licht an! – Der Ausstellungsraum ist offen und hell."
+   }
+  ],
+  "q1": [
+   {
+    "figur": "klaus",
+    "text": "Ich habe eine Kiste mit Sachen für die Ausstellung gefunden. Da sind Pakete drin, Bilder, Fotos … aber wie bekomme ich die mit der Maus auf?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Maus kann noch viel mehr als nur klicken. Das schauen wir uns jetzt an."
+   },
+   {
+    "figur": "ilona",
+    "text": "In Klaus’ Kiste liegen Geschenkpakete. Sie gehen nur mit einem Doppelklick auf. Doppelklick heißt: zweimal ganz schnell hintereinander mit der linken Maustaste klicken."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich klicke und klicke, aber mein Paket bleibt zu. Ich glaube, ich bin zu langsam!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf ein Paket und klick zweimal schnell hintereinander: klick-klick!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Halte die Maus ganz ruhig und drück die linke Taste zweimal schnell. Die Betreuung kann das Tempo einstellen, wenn es zu schnell geht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Bei mir klappt es nur manchmal. Ich versuche es einfach noch mal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das erste Paket ist offen! Mach jetzt die anderen drei auch auf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zweimal ganz schnell klicken, ohne die Maus zu bewegen. Klappt es nicht, wackelt das Paket nur freundlich. Dann versuchst du es noch einmal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Alle vier Pakete sind offen! Ein Doppelklick öffnet am Computer fast alles."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ein Bild, eine Sonnenblume, ein Fotoapparat und ein Ballon. Das passt perfekt zur Ausstellung!"
+   },
+   {
+    "figur": "klaus",
+    "text": "In den Paketen waren Bilder, aber die sind nur schwarz-weiß! Ilona, kann man die ausmalen? Mit der rechten Maustaste soll da etwas gehen …"
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Maus hat zwei Tasten. Die rechte Taste öffnet fast überall ein geheimes Menü. Das nennt man Rechtsklick. Hier malen wir damit ein Bild aus."
+   },
+   {
+    "figur": "klaus",
+    "text": "Hoppla, ich habe links und rechts verwechselt. Bei mir tut sich nichts!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf die Sonne oder das Dach und drück die rechte Maustaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die rechte Taste ist die rechte der beiden vorne an der Maus. Drück sie einmal kurz, mit dem Zeiger mitten auf einer Fläche."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ein Menü mit Farben ist aufgegangen. Klick mit der linken Maustaste auf eine Farbe."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ist das Menü wieder zu? Kein Problem. Mach einfach noch einmal einen Rechtsklick auf eine Fläche."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich male den Himmel lila. Warum nicht?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Wunderschön! Male noch mehr Flächen an. Jede Fläche hat ihr eigenes Menü."
+   },
+   {
+    "figur": "ilona",
+    "text": "Rechtsklick auf eine weiße Fläche, dann links auf eine Farbe. Bis vier Flächen bunt sind."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Bild ist bunt! Mit der rechten Maustaste öffnet sich ein Menü. Das brauchst du am Computer noch oft."
+   },
+   {
+    "figur": "klaus",
+    "text": "Mein Haus hat jetzt ein rotes Dach. Das sieht gemütlich aus."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Bild ist schön bunt! Jetzt liegen noch ganz viele Fotos durcheinander. Die müssen in die richtigen Kisten. Kann man die irgendwie hinschieben?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Auf dem Tisch liegen Fotos. Sie sollen in die Kisten: Blumen zu Blumen, Tiere zu Tieren. Dafür ziehen wir sie mit der Maus. Das geht so: Taste gedrückt halten, Maus schieben, Taste loslassen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich lasse immer zu früh los! Das Foto bleibt dann einfach liegen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf ein Foto und halte die linke Maustaste gedrückt. Noch nicht loslassen!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Drück die linke Taste und lass sie nicht los. Das Foto hängt dann an deinem Zeiger."
+   },
+   {
+    "figur": "klaus",
+    "text": "Mein Hund ist wieder zurückgeflogen. Ach so, der gehört ja zu den Tieren! Nicht schlimm."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schieb die Maus zur passenden Kiste. Dort lässt du die Taste los. Passt das Foto nicht, fliegt es einfach zurück."
+   },
+   {
+    "figur": "ilona",
+    "text": "Eine Blume gehört in die Kiste „Blumen“, ein Tier in die Kiste „Tiere“. Halte die Taste die ganze Zeit gedrückt, bis du an der Kiste bist."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das hat geklappt! Sortiere jetzt alle sechs Fotos in die Kisten."
+   },
+   {
+    "figur": "ilona",
+    "text": "Drücken, halten, schieben, loslassen. Du hast so viel Zeit, wie du brauchst."
+   },
+   {
+    "figur": "ilona",
+    "text": "Alle Fotos liegen in den richtigen Kisten. Ziehen und Ablegen brauchst du am Computer ständig."
+   },
+   {
+    "figur": "klaus",
+    "text": "Blumen links, Tiere rechts. Schön ordentlich!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Alle Fotos sind sortiert! Es gibt aber noch eine lange Bildergeschichte vom Sommerfest. Die ist so lang, dass sie gar nicht auf den Bildschirm passt …"
+   },
+   {
+    "figur": "ilona",
+    "text": "Auf der Maus sitzt zwischen den Tasten ein kleines Rad. Damit rollt man lange Seiten nach unten. Das heißt Scrollen. Hier ist eine lange Bildergeschichte vom Sommerfest."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Rad ist ja ganz leicht zu drehen. Ich fühle ein kleines Klicken dabei."
+   },
+   {
+    "figur": "ilona",
+    "text": "Leg einen Finger auf das Mausrad und dreh es ein Stück zu dir hin."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Rad liegt zwischen den beiden Maustasten. Dreh es langsam zu dir hin. Der Zeiger sollte dabei auf dem Bild stehen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich habe in die falsche Richtung gedreht, jetzt bin ich wieder ganz oben! Macht nichts, andersrum."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima, die Geschichte geht weiter! Dreh noch ein Stück, bis du bei der Hälfte bist."
+   },
+   {
+    "figur": "ilona",
+    "text": "Es geht nach oben statt nach unten? Dann dreh das Rad einfach andersherum."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ganz unten ist etwas versteckt. Dreh weiter, bis du es findest."
+   },
+   {
+    "figur": "ilona",
+    "text": "Dreh das Rad immer weiter zu dir hin. Das Bild ganz unten leuchtet golden."
+   },
+   {
+    "figur": "ilona",
+    "text": "Du hast das goldene Foto gefunden! Mit dem Mausrad kommst du durch jede lange Seite."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Sommerfest war wirklich schön. Dieses Foto kommt in die Mitte der Ausstellung!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Das goldene Foto ist gefunden! Für die Ausstellung brauchen wir jetzt noch Namensschilder. Die schreibt man nicht mit der Maus, sondern mit der Tastatur …"
+   },
+   {
+    "figur": "klaus",
+    "text": "Alles ausgepackt und sortiert! Die Fotos liegen bereit."
+   },
+   {
+    "figur": "klaus",
+    "text": "Geschafft! Ein neues Stück für die Ausstellung: Die Fotos sind da – Alle Fotos sind ausgepackt und sortiert."
+   }
+  ],
+  "q2": [
+   {
+    "figur": "ilona",
+    "text": "Jede Ausstellung braucht Namensschilder. Darauf soll stehen, wer mitgemacht hat. Dafür brauchen wir die Tastatur."
+   },
+   {
+    "figur": "klaus",
+    "text": "Die vielen Tasten! Ob ich da meinen Namen finde?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ist die Tastatur. Mit ihr schreibt man Buchstaben, Wörter und ganze Briefe. Unten auf dem Bildschirm siehst du eine kleine Kopie davon. Sie hilft dir beim Suchen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Darf ich da wirklich einfach draufdrücken? Geht dann auch nichts kaputt?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Drück eine beliebige Taste auf deiner Tastatur. Es ist keine falsch."
+   },
+   {
+    "figur": "ilona",
+    "text": "Such dir eine Taste aus und drück sie kurz mit einem Finger. Die Taste erscheint dann riesig auf dem Bildschirm."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Sehr gut! Probier noch ein paar andere Tasten aus. Du brauchst fünf verschiedene."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jede Taste zählt, ob Buchstabe, Zahl oder etwas anderes. Die Tasten unten leuchten kurz auf, wenn du sie drückst."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich habe erst das P erwischt. Das A ist doch ganz woanders. Noch mal!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt suchen wir eine bestimmte Taste: das A. Es leuchtet unten auf der kleinen Tastatur sanft gelb."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das A liegt links in der mittleren Buchstabenreihe. Such auf deiner Tastatur nach dem A und drück es."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die lange Taste ganz unten ist die Leertaste. Sie macht Abstand zwischen zwei Wörtern. Drück sie einmal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Leertaste ist die größte Taste. Du kannst sie mit dem Daumen drücken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Und die Enter-Taste, sie liegt rechts. Sie heißt: Fertig, weiter! Drück sie auch."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Enter-Taste ist groß und liegt auf der rechten Seite. Oft hat sie einen Pfeil, der nach links geknickt ist."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das A, die Leertaste und die Enter-Taste: gefunden! Du kennst die Tastatur jetzt ein bisschen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Die Tastatur beißt gar nicht. Sie ist sogar ganz nett!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Jetzt kenne ich ein paar Tasten! Auf das Schild soll aber mein Name. Wo finde ich da bloß die richtigen Buchstaben?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Auf das Namensschild soll dein Name: {name}. Du suchst die Buchstaben nacheinander auf der Tastatur. Der nächste Buchstabe steht groß da und leuchtet auf der kleinen Tastatur gelb."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich suche gerade den ersten Buchstaben von meinem Namen. Wo ist der nur?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Such den ersten Buchstaben und drück ihn auf deiner Tastatur."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schau, welcher Buchstabe gelb leuchtet, und such ihn auf deiner Tastatur. Es ist egal, ob du ihn klein schreibst."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut! Jetzt der nächste Buchstabe und so weiter. Es drängt dich keiner."
+   },
+   {
+    "figur": "ilona",
+    "text": "Drückst du einen anderen Buchstaben, passiert nichts. Such einfach den gelben."
+   },
+   {
+    "figur": "ilona",
+    "text": "Du bist bald fertig! Tipp die letzten Buchstaben."
+   },
+   {
+    "figur": "ilona",
+    "text": "Such den gelben Buchstaben und drück ihn. Dann ist dein Name komplett."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da steht dein Name: {name}! Am Anfang gehört eigentlich ein großer Buchstabe hin. Das lernen wir noch. Kleine Buchstaben sind jetzt völlig in Ordnung."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich habe meinen Namen auch getippt. Er sieht richtig gut aus!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Oje, ich habe mich vertippt, und jetzt steht da ein falscher Buchstabe auf meinem Schild. Gibt es am Computer einen Radiergummi?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Beim Tippen passiert es jedem: Ein Buchstabe ist zu viel. Dafür gibt es die Rücktaste. Sie ist der Radiergummi der Tastatur und liegt oben rechts."
+   },
+   {
+    "figur": "klaus",
+    "text": "Hier sind lauter orange Buchstaben, die gar nicht dahin gehören. Weg damit!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Am Ende vom Wort sind drei orange Buchstaben zu viel. Drück die Rücktaste. Dann verschwindet der letzte."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Rücktaste hat einen Pfeil nach links. Sie liegt oben rechts, über der Enter-Taste."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch, jetzt habe ich zu viel weggemacht! Dann tippe ich es einfach wieder hin."
+   },
+   {
+    "figur": "ilona",
+    "text": "Drück die Rücktaste noch zweimal, bis die orangen Buchstaben ganz weg sind."
+   },
+   {
+    "figur": "ilona",
+    "text": "Pro Druck verschwindet ein Buchstabe. Drück so oft, bis nur noch „Sommerfest“ da steht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt steht „Sommerfest“ da. Wir wollen noch ein zweites Wort. Dazwischen kommt ein Abstand: Drück die Leertaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Leertaste ist die lange Taste ganz unten. Ein Druck macht einen Abstand."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt tippst du das zweite Wort: Foto. Groß oder klein ist hier egal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Such nacheinander die gelben Buchstaben. Hast du dich vertippt, hilft die Rücktaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Sehr schön, zwei Wörter mit Abstand! Fehler sind am Computer nicht schlimm: Mit der Rücktaste ist alles wieder gut."
+   },
+   {
+    "figur": "klaus",
+    "text": "Radieren und Abstand machen kann ich jetzt auch."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt fehlt nur noch der große Anfangsbuchstabe. Dafür gibt es die Umschalt-Taste. Mit ihr wird aus einem a ein A. Dann hängen wir das Schild auf!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Namen schreibt man mit einem großen Anfangsbuchstaben. Dafür gibt es die Umschalt-Taste. Sie hat einen dicken Pfeil nach oben und liegt links unten."
+   },
+   {
+    "figur": "klaus",
+    "text": "Zwei Tasten gleichzeitig? Dafür brauche ich ja zwei Finger. Dann geht es los!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Halte die Umschalt-Taste mit einem Finger gedrückt. Drück mit dem anderen Finger das A."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zuerst Umschalt festhalten, dann dazu das A drücken. Beide Tasten sind gleichzeitig unten. Dann erst loslassen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ein großes A! Noch einmal: Umschalt festhalten und diesmal das S drücken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Umschalt gedrückt halten, S dazu drücken. Kam ein kleines s? Dann hast du die Umschalt-Taste zu früh losgelassen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Auf mein Schild kommt „Klaus“, mit einem großen K. Ich bin gespannt!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt das Namensschild. Fang mit einem großen Buchstaben an, zum Beispiel A für „Ausstellung“ oder den Anfang deines Namens."
+   },
+   {
+    "figur": "ilona",
+    "text": "Umschalt festhalten und den ersten Buchstaben drücken. Danach tippst du ganz normal weiter."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schreib das Wort zu Ende. Wenn es fertig ist, drück die Enter-Taste. Dann hängt das Schild."
+   },
+   {
+    "figur": "ilona",
+    "text": "Hast du dich vertippt? Die Rücktaste löscht den letzten Buchstaben. Ist alles gut, drück Enter."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Schild hängt! Mit der Umschalt-Taste schreibst du große Buchstaben, und mit Enter bestätigst du."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das sieht richtig professionell aus. Fast wie in einem Museum!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Schild hängt an der Wand! Und gleich sieht der Bildschirm ganz anders aus, wie bei einem richtigen Computer mit Windows. Kommst du mit?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Schild mit deinem Namen hängt jetzt an der Ausstellungswand. Sieht gut aus!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Geschafft! Ein neues Stück für die Ausstellung: Namensschild – Dein Name steht an der Ausstellungswand."
+   }
+  ],
+  "q3": [
+   {
+    "figur": "klaus",
+    "text": "Jetzt sieht der Bildschirm aus wie ein richtiger Computer! Da sind ganz viele Symbole und unten eine Leiste. Was ist das alles?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ist Windows, so heißt das Programm, das den Computer steuert. Wir schauen uns alles in Ruhe an. Danach machen wir das Einladungsplakat."
+   },
+   {
+    "figur": "ilona",
+    "text": "Willkommen bei Windows! So sieht der Bildschirm an einem richtigen Computer aus. Wir machen zuerst eine kleine Entdeckungstour. Du musst nichts klicken, nur mit der Maus auf die Dinge zeigen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das große Bild hinter allem heißt Desktop. Das ist wie die Schreibtischplatte: Darauf liegen die Dinge, die man oft braucht. Zeig mal mit der Maus auf das Symbol „Explorer“ links oben."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Symbol ist die gelbe Mappe links oben. Du musst nur den Mauszeiger darauf schieben, klicken musst du nicht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ist ein Symbol. Mit dem Explorer kann man in seinen Ordnern und Dateien stöbern. Und das Symbol darunter ist der Papierkorb: Dorthin kommt, was man wegwerfen will. Zeig mal darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Papierkorb liegt gleich unter dem Explorer."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch, und wenn ich da was wegwerfe, ist es dann für immer weg?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Keine Sorge, im Papierkorb kann man alles zurückholen. Das üben wir später. Jetzt zeig auf die freie Fläche dahinter, auf das blaue Hintergrundbild."
+   },
+   {
+    "figur": "ilona",
+    "text": "Irgendeine freie Stelle im Blauen, wo kein Symbol und kein Fenster ist."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ganz unten ist die Taskleiste, der lange helle Streifen. Dort sieht man, welche Programme gerade offen sind. Zeig mal darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der helle Streifen am unteren Rand des Bildschirms."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ganz links in der Taskleiste ist der Startknopf, das Windows-Zeichen mit den vier blauen Kacheln. Damit startet man Programme. Zeig mal darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Vier blaue Quadrate, unten links, ganz vorn in der Taskleiste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Und ganz rechts unten steht die Uhr mit Uhrzeit und Datum. Zeig zum Schluss auf die Uhr."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ganz rechts in der Taskleiste stehen Zahlen: die Uhrzeit und das Datum."
+   },
+   {
+    "figur": "klaus",
+    "text": "Desktop, Symbole, Taskleiste, Startknopf, Uhr. Das merke ich mir! Das sieht gar nicht mehr so wild aus."
+   },
+   {
+    "figur": "ilona",
+    "text": "Genau. Du kennst jetzt alle wichtigen Stellen auf dem Windows-Bildschirm."
+   },
+   {
+    "figur": "klaus",
+    "text": "Jetzt weiß ich, wie alles heißt. Aber wie kriege ich ein Programm auf den Bildschirm? Zeigst du es mir?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Für das Einladungsplakat brauchen wir ein Programm zum Schreiben. Es heißt „Editor“. Alle Programme findest du im Startmenü. Wir öffnen es jetzt zusammen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Klick einmal auf den Startknopf, das Windows-Zeichen unten links."
+   },
+   {
+    "figur": "ilona",
+    "text": "Vier blaue Quadrate ganz links in der Taskleiste. Ein einzelner Klick mit der linken Maustaste reicht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ist das Startmenü. Hier sind die Programme als große Kacheln angeheftet. Klick auf die Kachel „Editor“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Kachel mit dem Blatt Papier und dem Stift. Darunter steht „Editor“."
+   },
+   {
+    "figur": "klaus",
+    "text": "Oh, da ist ein Fenster aufgegangen! Das ist der Editor, oder? Und wie kriege ich das wieder weg?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Ja, das ist der Editor. Zum Schließen gibt es oben rechts im Fenster das ✕. Klick darauf. Es geht nichts kaputt, du kannst den Editor jederzeit neu öffnen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ✕ ist ganz oben rechts im Fenster, in der Leiste mit dem Namen „Unbenannt – Editor“."
+   },
+   {
+    "figur": "klaus",
+    "text": "Zack, Fenster wieder zu. Und ich kann es jederzeit wieder aufmachen. Das ist ja ganz einfach!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Genau so geht es: Startknopf, Programm anklicken, und mit dem ✕ wieder schließen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ein Programm auf und wieder zu, das geht! Aber was ist, wenn ich es nur kurz aus dem Weg haben will, ohne es zu schließen?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Fenster kann man klein und groß machen, ganz wie es gerade passt. Dafür gibt es oben rechts drei Knöpfe. Wir probieren sie nacheinander aus. Dafür brauchen wir wieder den Editor."
+   },
+   {
+    "figur": "ilona",
+    "text": "Öffne den Editor: Klick auf den Startknopf und dann auf die Kachel „Editor“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Erst der Startknopf unten links, dann die Kachel „Editor“ im Startmenü."
+   },
+   {
+    "figur": "klaus",
+    "text": "Der Knopf mit dem Strich oben rechts, was macht der? Ich habe Angst, dass dann mein Fenster gelöscht wird."
+   },
+   {
+    "figur": "ilona",
+    "text": "Keine Angst, Klaus, das ist „Minimieren“. Das Fenster wird nur zur Seite gelegt, es bleibt erhalten. Probier es aus: Klick auf den Knopf mit dem Strich."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Knopf mit dem Strich ist der linke der drei Knöpfe oben rechts im Fenster."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Fenster ist weg! Aber unten in der Leiste ist das Symbol noch da, mit einem Strich darunter. Dann ist es also nicht gelöscht?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Genau, es wartet nur dort unten. Der Strich unter dem Symbol zeigt: Das Programm ist noch offen. Klick auf das Editor-Symbol in der Taskleiste, dann kommt das Fenster zurück."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Symbol mit dem Blatt und dem Stift, unten in der Taskleiste neben dem Startknopf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da ist es wieder, alles noch da! Der mittlere Knopf macht das Fenster ganz groß. Klick darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der mittlere der drei Knöpfe oben rechts, mit dem Quadrat."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt füllt das Fenster den ganzen Bildschirm, praktisch zum Schreiben. Derselbe Knopf bringt es wieder auf normale Größe. Klick noch einmal darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der mittlere Knopf oben rechts. Er zeigt jetzt zwei kleine Quadrate."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima! Zum Aufräumen schließen wir den Editor mit dem ✕ ganz rechts wieder."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das ✕ ist der rechte der drei Knöpfe oben rechts."
+   },
+   {
+    "figur": "klaus",
+    "text": "Puh, es ging nichts verloren. Klein, groß, wieder normal, und mit der Taskleiste finde ich alles wieder."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ganz genau. Minimieren versteckt nur, Schließen beendet das Programm."
+   },
+   {
+    "figur": "klaus",
+    "text": "Jetzt kann ich ein Fenster klein und groß machen. Geht das auch mit zwei Programmen gleichzeitig?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Am Computer hat man oft mehrere Programme gleichzeitig offen. Wir öffnen jetzt zwei: den Editor zum Schreiben und die Fotos vom Sommerfest. Am Ende schreiben wir die Zeile für das Einladungsplakat."
+   },
+   {
+    "figur": "ilona",
+    "text": "Öffne zuerst den Editor: Startknopf, dann Kachel „Editor“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Erst der Startknopf unten links, dann die Kachel „Editor“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt öffne zusätzlich die „Fotos“. Der Editor muss dafür nicht zu. Startknopf, dann Kachel „Fotos“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Kachel mit dem kleinen Landschaftsbild im Startmenü."
+   },
+   {
+    "figur": "klaus",
+    "text": "Schön, die Sommerfest-Fotos! Aber wo ist denn der Editor hin? Der Bildschirm ist voll."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Editor ist nicht weg, er liegt nur hinter den Fotos. In der Taskleiste sind beide Programme zu sehen. Klick unten auf das Editor-Symbol, dann kommt er nach vorn."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Symbol mit dem Blatt und dem Stift in der Taskleiste."
+   },
+   {
+    "figur": "ilona",
+    "text": "So wechselt man zwischen Programmen. Jetzt geht es zurück zu den Fotos: Klick in der Taskleiste auf das Fotos-Symbol."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das kleine Landschaftsbild in der Taskleiste."
+   },
+   {
+    "figur": "klaus",
+    "text": "Die Fotos verdecken jetzt den Editor. Kann ich ein Fenster auch ein Stück zur Seite schieben?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Ja! Fass das Fenster oben an der Titelleiste an, das ist der Streifen mit dem Namen. Halte die linke Maustaste gedrückt, schiebe die Maus ein Stück und lass dann los."
+   },
+   {
+    "figur": "ilona",
+    "text": "Auf den Namen oben im Fenster zeigen, Maustaste drücken und gedrückt lassen, Maus bewegen, loslassen. Wie beim Ziehen aus Quest 1."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schön, jetzt schreiben wir die Zeile für das Einladungsplakat. Hol den Editor mit der Taskleiste nach vorn, klick ins weiße Feld und tippe zum Beispiel: Einladung zur Fotoausstellung. Wenn du fertig bist, drück die Enter-Taste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Erst das Editor-Symbol in der Taskleiste, dann ins große weiße Feld klicken und losschreiben. Ein paar Wörter genügen. Zum Schluss die Enter-Taste drücken, sie liegt rechts auf der Tastatur."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Einladungsplakat ist fertig! Zwei Programme offen, hin- und hergewechselt, ein Fenster verschoben. Das hätte ich mir nie zugetraut."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das hast du gut gemacht. Du kannst jetzt mit Fenstern umgehen wie am echten Computer."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Plakat hängt, die Fotos sind bereit. Jetzt müssen sie nur noch an ihren Platz, in die richtigen Ordner. Zeigst du mir, wie das geht?"
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich kann Programme öffnen und Fenster hin- und herschieben. Und das Einladungsplakat ist fertig!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Geschafft! Ein neues Stück für die Ausstellung: Einladungsplakat – Die Einladung zur Ausstellung hängt aus."
+   }
+  ],
+  "q4": [
+   {
+    "figur": "klaus",
+    "text": "Fast geschafft! Jetzt müssen die Fotos nur noch ordentlich in einen Ordner für die Ausstellung."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ordner sind wie Mappen im Regal. Ich zeige dir, wie man sie anlegt und Dateien hineinlegt."
+   },
+   {
+    "figur": "ilona",
+    "text": "Im Computer liegen ganz viele Dateien: Briefe, Fotos, Musik. Damit man sie wiederfindet, gibt es den Explorer. Er ist wie ein Aktenschrank mit Fächern und Mappen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Öffne zuerst den Explorer: Mach einen Doppelklick auf die gelbe Mappe links oben auf dem Desktop."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zweimal schnell hintereinander mit der linken Maustaste auf die gelbe Mappe klicken. Es geht auch mit einem Klick auf die gelbe Mappe unten in der Taskleiste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Oh, ein Fenster! Da ist ja ganz schön viel drin. Was ist das alles?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Links ist die Seitenleiste. Dort stehen die wichtigsten Fächer: Desktop, Dokumente, Bilder, Musik und ganz unten der Papierkorb. Zeig mal mit der Maus auf die Seitenleiste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der schmale Streifen links im Fenster, mit Dokumente, Bilder und Musik."
+   },
+   {
+    "figur": "ilona",
+    "text": "Rechts im großen Feld siehst du, was im Fach liegt. Gerade sind wir in „Dokumente“: Da liegen ein Brief, eine Einkaufsliste und ein alter Zettel. Zeig auf das große Feld."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die große helle Fläche rechts, in der die Dateien liegen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Oben steht, wo du gerade bist, wie eine Adresse auf einem Brief. Das ist die Adressleiste. Zeig darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der lange Streifen oben im Fenster, in dem „Dokumente“ steht."
+   },
+   {
+    "figur": "ilona",
+    "text": "Und ganz unten steht, wie viele Dinge im Fach liegen. Zeig auf die Zeile ganz unten im Fenster."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die schmale Zeile am unteren Rand des Fensters, dort steht „3 Elemente“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt wechseln wir das Fach. Klick links in der Seitenleiste einmal auf „Bilder“."
+   },
+   {
+    "figur": "ilona",
+    "text": "In der Seitenleiste links steht „Bilder“ mit einem kleinen Landschaftsbild davor. Ein Klick genügt."
+   },
+   {
+    "figur": "klaus",
+    "text": "Da sind ja die Fotos vom Sommerfest! Und oben steht jetzt „Bilder“. Aber wie komme ich wieder zurück?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Mit dem Pfeil nach links, oben links im Fenster. Er heißt „Zurück“ und bringt dich dahin, wo du vorher warst. Klick einmal darauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der kleine Pfeil nach links, ganz oben links unter dem Fenstertitel."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima! Jetzt kennst du den Explorer: links die Fächer, rechts der Inhalt, oben die Adresse. Und mit dem Pfeil geht es zurück."
+   },
+   {
+    "figur": "klaus",
+    "text": "Der Explorer ist ja gar nicht so schlimm. Fast wie mein Aktenschrank zu Hause!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Ich will meine Sachen für die Ausstellung ordentlich zusammen haben. Kann man sich im Explorer eine eigene Mappe machen?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Ja! Ein Ordner ist so eine Mappe: Darin kann man Dinge ordentlich sortieren. Wir machen jetzt einen Ordner für die Ausstellung. Er soll „Ausstellung“ heißen und dort liegen, wo die Fotos sind: bei den Bildern."
+   },
+   {
+    "figur": "ilona",
+    "text": "Geh zuerst zu den Bildern: Klick links in der Seitenleiste auf „Bilder“."
+   },
+   {
+    "figur": "ilona",
+    "text": "In der Seitenleiste links steht „Bilder“ mit einem kleinen Landschaftsbild davor."
+   },
+   {
+    "figur": "ilona",
+    "text": "Hier liegen die Fotos. Mach einen Rechtsklick auf eine freie, weiße Stelle im Fenster. Rechtsklick heißt: die rechte Maustaste drücken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die rechte Maustaste ist die Taste auf der rechten Seite der Maus. Klick damit ins Weiße, nicht auf eine Datei."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ein Menü ist aufgegangen. Zeig mit der Maus auf „Neu“. Daneben öffnet sich ein zweites Menü. Klick dort auf „Ordner“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ist das Menü wieder zu? Kein Problem: Einfach noch mal mit rechts ins Weiße klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Super! Der neue Ordner heißt noch „Neuer Ordner“, der Name ist blau markiert. Tippe jetzt einfach Ausstellung und drück die Enter-Taste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Steht beim Ordner nicht genau „Ausstellung“? Mach einen Rechtsklick auf den Ordner und klick auf „Umbenennen“. Dann kannst du den Namen neu tippen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Geschafft! Du hast deinen ersten eigenen Ordner angelegt. Da kommen jetzt die Fotos für die Ausstellung hinein."
+   },
+   {
+    "figur": "klaus",
+    "text": "Ein Ordner für die Ausstellung! Da soll auch meine Einladung hinein, die wir neulich geschrieben haben. Aber wo ist die eigentlich hin?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Einladung war nur im Editor offen. Als der Editor zuging, war sie weg. Damit eine Datei bleibt, muss man sie speichern. Speichern heißt: Die Datei bekommt einen Namen und einen Platz in einem Ordner."
+   },
+   {
+    "figur": "ilona",
+    "text": "Wir schreiben die Einladung noch einmal und speichern sie in unseren Ordner „Ausstellung“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Öffne den Editor: Startknopf, dann Kachel „Editor“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Erst der Startknopf unten links, dann die Kachel mit dem Blatt und dem Stift."
+   },
+   {
+    "figur": "ilona",
+    "text": "Klick ins weiße Feld und tippe: Einladung zur Fotoausstellung. Wenn du fertig bist, drück die Enter-Taste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ins große weiße Feld klicken und losschreiben. Zum Schluss die Enter-Taste drücken, sie liegt rechts auf der Tastatur."
+   },
+   {
+    "figur": "klaus",
+    "text": "Und wenn ich den Editor jetzt zumache, ist dann wieder alles weg?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Ja, darum speichern wir jetzt. Klick oben im Editor auf das Wort „Datei“."
+   },
+   {
+    "figur": "ilona",
+    "text": "„Datei“ steht oben links im Editor-Fenster, gleich unter dem Fenstertitel."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ein Menü ist aufgegangen. Klick auf „Speichern unter …“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Ist das Menü wieder zu? Einfach noch mal oben auf „Datei“ klicken."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch, noch ein Fenster! Das sieht ja fast aus wie der Explorer."
+   },
+   {
+    "figur": "ilona",
+    "text": "Genau! Hier suchst du aus, wohin die Datei kommt. Links ist wieder die Seitenleiste. Unser Ordner „Ausstellung“ liegt bei den Bildern: Klick links auf „Bilder“."
+   },
+   {
+    "figur": "ilona",
+    "text": "In der Seitenleiste links im neuen Fenster steht „Bilder“. Ist das Fenster weg? Oben im Editor auf „Datei“ und „Speichern unter …“ klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da ist der Ordner „Ausstellung“. Öffne ihn mit einem Doppelklick."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zweimal schnell hintereinander auf die gelbe Mappe „Ausstellung“ klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Jetzt bekommt die Datei einen Namen. Klick unten ins Feld „Dateiname“, tippe Einladung und klick dann auf „Speichern“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Feld „Dateiname“ ist unten im Fenster. Der Knopf „Speichern“ ist unten rechts. Schon woanders gespeichert? Kein Problem: oben auf „Datei“, „Speichern unter …“, und noch mal."
+   },
+   {
+    "figur": "klaus",
+    "text": "Gespeichert? Ich sehe aber gar nichts Neues."
+   },
+   {
+    "figur": "ilona",
+    "text": "Schau mal oben in den Fenstertitel: Da steht jetzt „Einladung.txt“ statt „Unbenannt“. Und im Explorer können wir nachsehen. Klick unten in der Taskleiste auf die gelbe Mappe."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die gelbe Mappe unten in der Taskleiste öffnet den Explorer. Ein Doppelklick auf die Mappe auf dem Desktop geht auch."
+   },
+   {
+    "figur": "ilona",
+    "text": "Wir sind bei den Bildern. Öffne den Ordner „Ausstellung“ mit einem Doppelklick."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da ist sie: die Einladung, im Ordner „Ausstellung“. Gespeichert ist gespeichert. Sie bleibt da, auch wenn du den Editor zumachst."
+   },
+   {
+    "figur": "klaus",
+    "text": "Meine erste gespeicherte Datei! Die geht jetzt nicht mehr verloren."
+   },
+   {
+    "figur": "klaus",
+    "text": "Moment mal! Auf der Einladung steht ja gar nicht, wann die Ausstellung ist. Kann man eine gespeicherte Datei noch ändern?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Ja, das geht ganz einfach. Eine gespeicherte Datei kannst du immer wieder öffnen und etwas dazuschreiben. Danach speicherst du sie noch einmal."
+   },
+   {
+    "figur": "ilona",
+    "text": "Öffne die Einladung: Mach einen Doppelklick auf „Einladung.txt“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zweimal schnell hintereinander mit der linken Maustaste auf „Einladung.txt“ klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da ist dein Text wieder. Klick unter den Text ins Weiße und tippe: Am Samstag um 15 Uhr. Wenn du fertig bist, drück die Enter-Taste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Klick ins große weiße Feld, unter „Einladung zur Fotoausstellung“. Dann blinkt dort ein Strich, und du kannst schreiben."
+   },
+   {
+    "figur": "klaus",
+    "text": "Muss ich jetzt wieder den ganzen Weg gehen, mit Ordner und Namen?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Nein, die Datei hat ja schon einen Namen und einen Platz. Oben im Titel steht ein Sternchen. Das heißt: noch nicht gespeichert. Klick oben im Editor auf das Wort „Datei“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Diesmal klickst du nur auf „Speichern“. Dann kommt der neue Text in dieselbe Datei, ohne noch ein Fenster."
+   },
+   {
+    "figur": "ilona",
+    "text": "„Speichern“ steht ganz oben im Menü. Ist das Menü wieder zu? Einfach noch mal oben auf „Datei“ klicken."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das Sternchen ist weg, also ist alles gespeichert! Ach, da fällt mir ein: Der Eintritt ist frei. Das muss auch noch drauf."
+   },
+   {
+    "figur": "ilona",
+    "text": "Klick wieder unter den Text und tippe: Eintritt frei. Dann drück die Enter-Taste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Klick ins große weiße Feld, unter die letzte Zeile. Dann schreiben und zum Schluss Enter drücken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Diesmal speichern wir nicht selbst. Wir probieren aus, was der Computer dann macht. Klick oben rechts im Editor auf das X."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das X ist ganz oben rechts am Editor-Fenster. Damit schließt man ein Fenster."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch, was will der Computer denn jetzt von mir?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Er passt auf, dass nichts verloren geht. Er fragt, ob er deine Änderungen speichern soll. Ja, das soll er! Klick auf „Speichern“. Bei „Nicht speichern“ wäre der neue Satz weg."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der blaue Knopf „Speichern“. Ist die Frage wieder zu? Dann klick noch mal auf das X vom Editor."
+   },
+   {
+    "figur": "klaus",
+    "text": "Und der neue Satz ist jetzt wirklich drin?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Schau nach! Öffne „Einladung.txt“ noch einmal mit einem Doppelklick."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Datei liegt im Ordner „Ausstellung“. Zweimal schnell hintereinander darauf klicken."
+   },
+   {
+    "figur": "klaus",
+    "text": "Alles da! Jetzt wissen die Leute, wann sie kommen sollen, und dass es nichts kostet."
+   },
+   {
+    "figur": "ilona",
+    "text": "Merk dir: Wenn du etwas geändert hast, klick auf „Datei“ und dann auf „Speichern“. Und wenn der Computer beim Schließen fragt, klick auf „Speichern“."
+   },
+   {
+    "figur": "klaus",
+    "text": "Die Einladung ist fertig. Jetzt fehlen noch die Fotos. Zwei habe ich schon von der Kamera geholt. Aber die haben so komische Namen! Was soll denn „IMG_4711“ heißen?"
+   },
+   {
+    "figur": "ilona",
+    "text": "So nennt die Kamera ihre Fotos: Sie zählt einfach durch. Das versteht kein Mensch. Aber du kannst jeder Datei einen neuen Namen geben. Das heißt: umbenennen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Auf dem Foto „IMG_4711.jpg“ ist der Kuchen vom Sommerfest. Mach einen Rechtsklick auf dieses Foto."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig mit der Maus auf das Foto, unter dem „IMG_4711.jpg“ steht. Drück dann die rechte Maustaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Menü kennst du schon. Klick oben in der Reihe mit den kleinen Symbolen auf „Umbenennen“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Unter dem Symbol steht „Umbenennen“. Ist das Menü zu? Einfach noch mal mit rechts auf „IMG_4711.jpg“ klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der alte Name ist jetzt blau markiert. Tippe einfach Kuchen und drück die Enter-Taste. Das „.jpg“ dahinter bleibt stehen, es bedeutet: Das ist ein Foto."
+   },
+   {
+    "figur": "ilona",
+    "text": "Du musst den alten Namen nicht löschen. Er verschwindet, sobald du lostippst. Zum Schluss die Enter-Taste drücken."
+   },
+   {
+    "figur": "klaus",
+    "text": "„Kuchen“! Jetzt weiß ich sofort, was drauf ist. Auf dem anderen Foto tanzen alle."
+   },
+   {
+    "figur": "ilona",
+    "text": "Dann soll „IMG_4712.jpg“ ab jetzt Tanz heißen. Das geht genauso: Rechtsklick auf das Foto, „Umbenennen“, Tanz tippen und Enter drücken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Fang mit einem Rechtsklick auf „IMG_4712.jpg“ an. Klick dann oben im Menü auf „Umbenennen“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Super! Das Foto selbst hat sich nicht verändert, nur sein Name. Mit einem guten Namen findest du deine Dateien später leicht wieder."
+   },
+   {
+    "figur": "klaus",
+    "text": "Jetzt weiß ich, welches Foto welches ist. Zeigst du mir, wie ein Foto in den Ordner „Ausstellung“ kommt?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Beim Kopieren entsteht eine zweite, gleiche Datei. Das Original bleibt, wo es ist, wie beim Kopierer im Büro. Wir kopieren das Foto „Sommerfest“ in deinen neuen Ordner „Ausstellung“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Mach einen Rechtsklick auf das Bild „Sommerfest.jpg“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig mit der Maus genau auf das Bild und drück dann die rechte Maustaste."
+   },
+   {
+    "figur": "ilona",
+    "text": "Oben im Menü sind kleine Symbole. Klick auf „Kopieren“, das sind zwei Blätter übereinander."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Menü ist zu? Einfach noch mal mit rechts auf „Sommerfest.jpg“ klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Das Bild liegt jetzt in der Zwischenablage, wie auf einem unsichtbaren Notizzettel. Öffne nun den Ordner „Ausstellung“ mit einem Doppelklick."
+   },
+   {
+    "figur": "ilona",
+    "text": "Doppelklick heißt: zweimal schnell hintereinander mit der linken Maustaste klicken."
+   },
+   {
+    "figur": "ilona",
+    "text": "Hier liegt schon die Einladung. Mach einen Rechtsklick auf eine freie, weiße Stelle daneben und klick auf „Einfügen“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Achte darauf, dass oben im Fenster „Ausstellung“ steht. Sonst noch mal den Ordner öffnen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Prima! Jetzt gibt es das Foto zweimal: im Ordner „Bilder“ und in der „Ausstellung“."
+   },
+   {
+    "figur": "klaus",
+    "text": "Toll! Aber muss ich dafür jedes Mal ins Menü? Aus der Fundkiste habe ich die Fotos doch einfach mit der Maus gezogen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut aufgepasst! Im Explorer geht das genauso: Foto anfassen, zum Ordner ziehen, loslassen. Dann liegt es dort. So bringen wir noch zwei Fotos in die Ausstellung."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf das Foto „Kuchen.jpg“. Drück die linke Maustaste und halte sie fest. Schieb das Foto auf den Ordner „Ausstellung“. Wird der Ordner blau, lass los."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die linke Maustaste bleibt die ganze Zeit gedrückt. Erst wenn der Ordner „Ausstellung“ blau leuchtet, lässt du los."
+   },
+   {
+    "figur": "klaus",
+    "text": "Schwupp, drin! Das Foto vom Tanzen soll auch noch mit."
+   },
+   {
+    "figur": "ilona",
+    "text": "Dann zieh auch „Tanz.jpg“ auf den Ordner „Ausstellung“. Anfassen, festhalten, hinüberschieben, loslassen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf das Foto „Tanz.jpg“ und halte die linke Maustaste gedrückt, bis der Ordner „Ausstellung“ blau leuchtet."
+   },
+   {
+    "figur": "klaus",
+    "text": "Aber jetzt sind die beiden Fotos hier ja weg! Beim Kopieren ist es doch dageblieben."
+   },
+   {
+    "figur": "ilona",
+    "text": "Stimmt, beim Ziehen zieht ein Foto um. Das heißt: verschieben. Öffne den Ordner „Ausstellung“ mit einem Doppelklick und schau nach."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da sind sie! Merk dir: Beim Kopieren gibt es die Datei danach zweimal. Beim Ziehen wandert sie an einen neuen Platz."
+   },
+   {
+    "figur": "klaus",
+    "text": "Das ging ja schnell! Von der Kamera sind noch vier Fotos gekommen. Muss ich die jetzt alle einzeln ziehen?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Nein, das geht auf einmal! Du markierst zuerst alle Fotos, dann werden sie blau. Die neuen Fotos liegen hier im Ordner „Kamera“. Sie sollen zu den anderen Bildern."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig im Fenster rechts unten auf eine freie, weiße Stelle. Halte die linke Maustaste gedrückt und zieh schräg nach links oben. Es entsteht ein Rahmen. Sind alle vier Fotos blau, lass los."
+   },
+   {
+    "figur": "ilona",
+    "text": "Fang im Weißen an, nicht auf einem Foto. Der Rahmen muss jedes Foto berühren. Du kannst es so oft probieren, wie du willst."
+   },
+   {
+    "figur": "klaus",
+    "text": "Alle vier sind blau! Und wie nehme ich die jetzt mit?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Fass einfach eines der blauen Fotos an, die anderen kommen mit. Halte die linke Maustaste gedrückt und zieh sie links auf „Bilder“. Wird „Bilder“ blau, lass los."
+   },
+   {
+    "figur": "ilona",
+    "text": "Zeig auf ein blaues Foto, drück die linke Maustaste und halte sie fest. Schieb die Maus nach links auf „Bilder“ und lass erst dort los."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Ordner „Kamera“ ist jetzt leer. Klick links auf „Bilder“ und schau, ob alle Fotos angekommen sind."
+   },
+   {
+    "figur": "klaus",
+    "text": "Alle vier sind da, mit einem einzigen Handgriff! Das spart mir viel Zeit."
+   },
+   {
+    "figur": "ilona",
+    "text": "Genau: erst markieren, dann ziehen. Markierte Dateien kannst du auch zusammen kopieren oder löschen."
+   },
+   {
+    "figur": "klaus",
+    "text": "Toll! Aber oje, in meinen Dokumenten liegt noch so viel alter Kram. Und ich glaube, ich habe aus Versehen etwas Wichtiges gelöscht …"
+   },
+   {
+    "figur": "ilona",
+    "text": "Heute räumen wir auf. Keine Angst vor dem Löschen: Gelöschte Dateien kommen erst in den Papierkorb, und von dort kann man sie zurückholen."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der alte Kram liegt bei den Dokumenten. Klick links in der Seitenleiste auf „Dokumente“."
+   },
+   {
+    "figur": "ilona",
+    "text": "In der Seitenleiste links, gleich unter „Desktop“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Den „Alten Zettel“ brauchen wir nicht mehr. Mach einen Rechtsklick darauf und klick oben im Menü auf den Mülleimer „Löschen“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Der Mülleimer ist ganz rechts in der oberen Reihe des Menüs."
+   },
+   {
+    "figur": "klaus",
+    "text": "Huch! Ich habe vorhin aus Versehen meine Geburtstagsliste gelöscht. Ist die jetzt für immer weg?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Keine Sorge, die ist im Papierkorb! Klick links in der Leiste auf „Papierkorb“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Links im Fenster ist eine Liste: Desktop, Dokumente, Bilder … Ganz unten steht der Papierkorb."
+   },
+   {
+    "figur": "ilona",
+    "text": "Da ist sie ja! Mach einen Rechtsklick auf „Geburtstagsliste.txt“ und klick auf „Wiederherstellen“."
+   },
+   {
+    "figur": "ilona",
+    "text": "Wiederherstellen heißt: Die Datei geht zurück an ihren alten Platz."
+   },
+   {
+    "figur": "klaus",
+    "text": "Nanu, jetzt ist sie aus dem Papierkorb verschwunden! Wo ist sie denn hin?"
+   },
+   {
+    "figur": "ilona",
+    "text": "Wiederherstellen heißt: Die Datei geht genau dorthin zurück, wo sie vor dem Löschen war. Die Geburtstagsliste lag bei den Dokumenten. Klick links in der Seitenleiste auf „Dokumente“ und schau nach."
+   },
+   {
+    "figur": "ilona",
+    "text": "In der Seitenleiste links steht „Dokumente“, gleich unter „Desktop“."
+   },
+   {
+    "figur": "klaus",
+    "text": "Da ist sie ja, wieder an ihrem alten Platz bei den Dokumenten. Puh, zum Glück! Danke dir!"
+   },
+   {
+    "figur": "ilona",
+    "text": "Gut gemacht! Jetzt weißt du: Gelöscht ist nicht gleich weg."
+   },
+   {
+    "figur": "ilona",
+    "text": "Die Ausstellung ist eröffnet! Und das alles hast du am Computer vorbereitet. Herzlichen Glückwunsch, {name}!"
+   },
+   {
+    "figur": "klaus",
+    "text": "Danke, dass du mir geholfen hast! Allein hätte ich das nie geschafft."
+   },
+   {
+    "figur": "klaus",
+    "text": "Geschafft! Ein neues Stück für die Ausstellung: Ausstellung eröffnet – Die Fotoausstellung vom Sommerfest ist eröffnet."
+   }
+  ]
+ },
+ "sortiert": [
+  "10 Dinge",
+  "2 Dinge",
+  "a",
+  "A",
+  "apfel.txt",
+  "Apfel.txt",
+  "äpfel.txt",
+  "Äpfel.txt",
+  "Arbeit",
+  "Ärger",
+  "b",
+  "B",
+  "Bild - Kopie.jpg",
+  "Bild (2).jpg",
+  "Bild 10.jpg",
+  "Bild 2.jpg",
+  "Bild_1.jpg",
+  "Bild.jpg",
+  "bild1.jpg",
+  "brief an oma.docx",
+  "Brief an Oma.docx",
+  "Cafe",
+  "Café",
+  "cafes",
+  "Mueller",
+  "Muller",
+  "Müller",
+  "Neuer Ordner",
+  "Neuer Ordner (10)",
+  "Neuer Ordner (2)",
+  "Ofen",
+  "Öl",
+  "Sommerfest Kuchen.jpg",
+  "Sommerfest-Kuchen.jpg",
+  "Sommerfest.jpg",
+  "Sommerfestkuchen.jpg",
+  "strasse",
+  "Strasse",
+  "Straße",
+  "Über mich",
+  "Uhr",
+  "Zebra",
+  "Zettel"
+ ],
+ "namen": [
+  "Zebra",
+  "äpfel.txt",
+  "Apfel.txt",
+  "apfel.txt",
+  "Äpfel.txt",
+  "Ärger",
+  "Arbeit",
+  "Öl",
+  "Ofen",
+  "Straße",
+  "Strasse",
+  "strasse",
+  "Bild 10.jpg",
+  "Bild 2.jpg",
+  "Bild (2).jpg",
+  "Bild - Kopie.jpg",
+  "Bild.jpg",
+  "Bild_1.jpg",
+  "bild1.jpg",
+  "Über mich",
+  "Uhr",
+  "Neuer Ordner",
+  "Neuer Ordner (2)",
+  "Neuer Ordner (10)",
+  "10 Dinge",
+  "2 Dinge",
+  "Café",
+  "Cafe",
+  "cafes",
+  "Sommerfest.jpg",
+  "Sommerfest-Kuchen.jpg",
+  "Sommerfest Kuchen.jpg",
+  "Sommerfestkuchen.jpg",
+  "Müller",
+  "Mueller",
+  "Muller",
+  "a",
+  "B",
+  "b",
+  "A",
+  "Zettel",
+  "Brief an Oma.docx",
+  "brief an oma.docx"
+ ]
+}
