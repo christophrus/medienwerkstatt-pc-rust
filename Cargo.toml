@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/kern", "crates/oberflaeche"]
+members = ["crates/app", "crates/kern", "crates/oberflaeche", "crates/werkzeuge"]
 
 [workspace.package]
 version = "0.2.0"
@@ -21,3 +21,12 @@ inherits = "release"
 opt-level = "s"
 lto = true
 codegen-units = 1
+
+# Dasselbe für die Vorschau: schneller gebaut, dafür größer
+[profile.vorschau]
+inherits = "wasm"
+opt-level = 1
+lto = false
+codegen-units = 16
+incremental = true
+strip = false

@@ -1,2 +1,6 @@
 [alias]
 werkzeug = "run --quiet --package werkzeuge --bin werkzeug --"
+
+# Die Programme laufen auch auf PCs ohne nachinstallierte Visual-C++-Laufzeit.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static", "-A", "linker-messages"]

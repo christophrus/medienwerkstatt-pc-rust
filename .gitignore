@@ -12,3 +12,6 @@ Thumbs.db
 
 # Stimmproben (cargo werkzeug vertonen proben)
 /stimmproben/
+
+# Von tauri-build bei jedem Bau erzeugt
+/crates/app/gen/
