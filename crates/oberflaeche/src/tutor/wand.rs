@@ -7,7 +7,6 @@ use pw_kern::quests::QUESTS;
 use pw_kern::weg::quest_fertig;
 
 use super::figur::Stempel;
-use crate::menue::MenueKnopf;
 
 /// Die Ausstellungswand: 5 Plätze, erhaltene Belohnungen hängen im Bilderrahmen.
 #[component]
@@ -126,7 +125,6 @@ pub fn Ausstellungswand(profil: Memo<Profil>, on_zurueck: Callback<()>) -> impl 
                         "← Zurück zur Übersicht"
                     </button>
                     <div style="display:flex;gap:10px;flex-wrap:wrap">
-                        <MenueKnopf klasse="pw-btn pw-sec pw-small" />
                         <button
                             class="pw-btn pw-small"
                             on:click=|_| {

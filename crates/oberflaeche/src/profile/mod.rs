@@ -8,7 +8,6 @@ use pw_kern::store;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 
 use crate::helfer::fokus_am_anfang;
-use crate::menue::MenueKnopf;
 use crate::plattform::{setze_vollbild, speichere_download};
 use crate::zustand::{aendere_profil, alle_profile, importiere_profil, lege_profil_an, loesche_profil};
 
@@ -98,7 +97,6 @@ pub fn ProfilWahl(on_wahl: Callback<Profil>, on_neu: Callback<()>) -> impl IntoV
     };
     view! {
         <div class="pw-scroll">
-            <MenueKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
             <div class="pw-page">
                 <h1 class="pw-h1">"Willkommen in der PC-Werkstatt"</h1>
                 <p class="pw-lead">{begruessung}</p>
@@ -201,7 +199,6 @@ pub fn ProfilAssistent(on_fertig: Callback<Profil>, on_abbruch: Callback<()>) ->
 
     view! {
         <div class="pw-scroll">
-            <MenueKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
             <div class="pw-center">
                 <div
                     class="pw-steps"

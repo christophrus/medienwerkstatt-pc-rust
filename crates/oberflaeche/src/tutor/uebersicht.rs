@@ -9,7 +9,7 @@ use pw_kern::weg::{alle_erledigt, naechste_vorhandene, quest_fertig, quest_vorha
 
 use super::figur::{Fernseher, Stempel};
 use super::wand::Wand;
-use crate::menue::{MenueKnopf, oeffne_einstellungen};
+use crate::menue::oeffne_einstellungen;
 use crate::profile::Fusszeile;
 
 /// Noch nie eine Aufgabe geöffnet: Dann gibt es nichts „weiterzumachen“.
@@ -149,7 +149,6 @@ pub fn Uebersicht(
                         <button class="pw-btn pw-sec pw-small" on:click=|_| oeffne_einstellungen()>
                             "⚙ Einstellungen"
                         </button>
-                        <MenueKnopf klasse="pw-btn pw-sec pw-small" />
                         <button class="pw-btn pw-sec pw-small" on:click=move |_| on_wechseln.run(())>
                             "Profil wechseln"
                         </button>

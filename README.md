@@ -37,7 +37,7 @@ Gut zu wissen:
 - Profile und Fortschritt liegen im Windows-Konto unter `%LOCALAPPDATA%\de.medienwerkstatt.pc-werkstatt`.
 - **Profile aus der früheren Web-App übernehmen:** dort „Einstellungen“ → „Profil exportieren“, hier auf dem Startbildschirm „Profil importieren“. Das Dateiformat ist gleich geblieben. Genauso kommt ein Profil auf einen anderen PC.
 
-Das Programm startet im **Vollbild**. Esc oder „☰ Menü“ öffnet das Menü mit Einstellungen und „PC-Werkstatt beenden“. Das Vollbild lässt sich nur in den Einstellungen abschalten (pro Profil, gilt ab dem Anklicken des Profils).
+Das Programm startet im **Vollbild**. Esc (neben den Übungen auch „☰ Menü“) öffnet das Menü mit Einstellungen und „PC-Werkstatt beenden“. Das Vollbild lässt sich nur in den Einstellungen abschalten (pro Profil, gilt ab dem Anklicken des Profils).
 
 Startparameter: `--sprachlog` zeigt unten links ein Protokoll der Sprachausgabe (welcher Satz wann angefordert wurde, wann er startete und warum er endete). `--nur-desktop` zeigt nur den Übungs-Desktop.
 

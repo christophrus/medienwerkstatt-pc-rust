@@ -28,7 +28,7 @@ pub fn oeffne_einstellungen() {
     LAGE.set(Lage::Einstellungen);
 }
 
-/// Damit man auch ohne Tastatur ins Menü kommt (und aus dem Vollbild hinaus)
+/// Für die Knopfleiste neben den Übungen: ins Menü auch ohne Tastatur
 #[component]
 pub fn MenueKnopf(klasse: &'static str) -> impl IntoView {
     view! {
