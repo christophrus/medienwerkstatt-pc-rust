@@ -1,0 +1,30 @@
+[package]
+name = "werkzeuge"
+description = "Bauen, Vertonen und kleine Hilfsprogramme (nur für die Entwicklung)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "werkzeug"
+
+[dependencies]
+anyhow = "1"
+krilla = { version = "0.8", default-features = false, features = ["raster-images"] }
+pw-kern = { path = "../kern" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+tiny_http = "0.12"
+ttf-parser = "0.25"
+ureq = "3"
+wasm-bindgen-cli-support = "=0.2.130"
+
+[target.'cfg(windows)'.dependencies]
+wmi = "0.18"
+
+[[bin]]
+name = "werkzeug"
+path = "src/main.rs"
+
+[[bin]]
+name = "sandbox-pruefung"
+path = "src/bin/sandbox_pruefung.rs"
