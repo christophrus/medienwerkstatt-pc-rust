@@ -29,7 +29,7 @@ Menschen lernen unterschiedlich. Die Software nimmt Rücksicht darauf, was beim 
 
 **Entschieden:** Die Software arbeitet **ausschließlich mit einem simulierten Desktop**. Es gibt keine Übungen im echten Windows-Explorer und keine Windows Sandbox.
 
-Ein nachgebauter, vereinfachter Windows-artiger Desktop im Browser: Explorer-Fenster, Papierkorb, Rechtsklick-Menüs, Drag & Drop, ein virtuelles Dateisystem.
+Ein nachgebauter, vereinfachter Windows-artiger Desktop: Explorer-Fenster, Papierkorb, Rechtsklick-Menüs, Drag & Drop, ein virtuelles Dateisystem.
 
 - ✅ 100 % sicher, kann nichts beschädigen, sofortiger Reset
 - ✅ Jede Aktion ist nachvollziehbar → präzise, schrittgenaue Hilfe („Du hast *links* geklickt – probier mal *rechts*“)
@@ -42,7 +42,7 @@ Ein nachgebauter, vereinfachter Windows-artiger Desktop im Browser: Explorer-Fen
 
 ### Rahmenbedingungen
 - **Keine Administratorrechte** auf den Werkstatt-PCs, Mitwirkung der IT ungewiss → die Software muss **ohne Installation und ohne Admin-Rechte** laufen.
-- **Hardware gemischt / unklar** → keine Abhängigkeit von Windows-Edition, Virtualisierung o. Ä. Ein normaler, aktueller Browser muss genügen.
+- **Hardware gemischt / unklar** → keine Abhängigkeit von Windows-Edition, Virtualisierung o. Ä. Ein normales, aktuelles Windows muss genügen.
 - **Einsatz nur in der Werkstatt** → Daten bleiben lokal auf dem Werkstatt-PC, kein Server, keine Synchronisation nötig.
 
 ### Verworfene Alternativen
@@ -196,17 +196,13 @@ Die Fotos werden **in der Werkstatt selbst produziert**, gemeinsam mit den Teiln
 ## 9. Technischer Entwurf
 
 ```
-medienwerkstatt-pc/
-├── app/                 Web-App (TypeScript + Vite + React oder Svelte)
-│   ├── desktop/         simulierter Windows-11-Desktop: Fenster-Manager, Explorer, Papierkorb
-│   ├── vfs/             virtuelles Dateisystem (im Speicher, mit Reset)
-│   ├── tutor/           Lektions-Engine: Schritte, Prüfbedingungen, Hilfe-Stufen
-│   ├── editor/          Lektions-Editor für Betreuer*innen
-│   └── profile/         Profile der Teilnehmenden, Lernpass, Fortschritt
-├── lessons/             mitgelieferte Lektionen (JSON), werden in die App eingebaut
+medienwerkstatt-pc-rust/
+├── crates/
+│   ├── kern/            Zustand, virtuelles Dateisystem, Lektionen (JSON), Prüfbedingungen, Profile
+│   ├── oberflaeche/     Oberfläche: simulierter Desktop, Übungen, Ilona und Klaus, Profilauswahl
+│   ├── app/             Windows-Programm (Fenster, Vollbild, Dateien ablegen)
+│   └── werkzeuge/       Bauen, Sprachausgabe erzeugen, Foto-Anleitung als PDF, Systemcheck für Windows Sandbox
 ├── chars/               Fotos der Begleitfiguren Ilona und Klaus
-├── tools/               Hilfsskripte (Foto-Anleitung als PDF, Sprachausgabe erzeugen)
-├── sandbox/             (verworfen) Systemcheck für Windows Sandbox, nur als Werkzeug
 └── docs/
 ```
 
@@ -233,22 +229,22 @@ ziel:
 - `erwartet.ereignis` → schrittgenaue Begleitung (was wurde gerade getan?)
 - `erwartet.pruefung` / `ziel.pruefung` → Zustand des virtuellen Dateisystems (was ist das Ergebnis?)
 
-**Auslieferung:** Als **Web-App ohne Installation und ohne Admin-Rechte**: ein Ordner mit `index.html`, der per Doppelklick im Browser startet (oder vom USB-Stick). Kein Server nötig. **Vollbild:** Browser erlauben es erst nach einem Klick, deshalb schaltet die App beim Anklicken des Profils um (pro Profil in den Einstellungen abschaltbar). „Vollbild verlassen“ ist auf jeder Seite zu sehen, Esc geht auch. Einen Kiosk-Modus ohne sichtbaren Ausgang gibt es bewusst nicht.
+**Auslieferung:** Als **Windows-Programm ohne Installation und ohne Admin-Rechte**: eine einzige Datei `PC-Werkstatt.exe`, die per Doppelklick startet (oder vom USB-Stick). Sie braucht Microsoft Edge WebView2 (bei Windows 11 dabei) und ist nicht signiert; ob SmartScreen oder die IT sie sperren, muss auf einem Werkstatt-PC ausprobiert werden. **Vollbild:** Die App schaltet beim Anklicken des Profils um (pro Profil in den Einstellungen abschaltbar). „Vollbild verlassen“ ist auf jeder Seite zu sehen, Esc geht auch. Einen Kiosk-Modus ohne sichtbaren Ausgang gibt es bewusst nicht.
 
 **Sprachausgabe (Stimmen von Ilona und Klaus):** Computerstimmen über **ElevenLabs** (kostenloser Tarif). Die App läuft offline und ohne Server, deshalb werden die Stimmen **nicht live** in der App erzeugt, sondern **vorab**:
-- **Stand:** Quest 0 ist testweise vertont (Ilona: „Matilda“, Klaus: „Will“; 40 Texte, 3.555 Zeichen, rund 2.850 Credits). Alles andere liest die Browser-Stimme. Bibliotheks-Stimmen lassen sich im kostenlosen Tarif nicht per Schnittstelle nutzen, nur die Standardstimmen.
-- Ein Skript (`tools/vertonen.mjs`) liest alle Texte der mitgelieferten Lektionen, erzeugt pro Text eine MP3-Datei mit der Stimme der sprechenden Figur und legt sie in die App. Jeder Text braucht nur eine Stimme, weil die Rollen fest sind (Ilona erklärt, Klaus lernt mit). Ilona und Klaus bekommen je eine feste, passende Stimme.
+- **Stand:** Quest 0 ist testweise vertont (Ilona: „Matilda“, Klaus: „Will“; 40 Texte, 3.555 Zeichen, rund 2.850 Credits). Alles andere liest die Computerstimme von Windows. Bibliotheks-Stimmen lassen sich im kostenlosen Tarif nicht per Schnittstelle nutzen, nur die Standardstimmen.
+- Ein Werkzeug (`cargo werkzeug vertonen`) liest alle Texte der mitgelieferten Lektionen, erzeugt pro Text eine MP3-Datei mit der Stimme der sprechenden Figur und legt sie in die App. Jeder Text braucht nur eine Stimme, weil die Rollen fest sind (Ilona erklärt, Klaus lernt mit). Ilona und Klaus bekommen je eine feste, passende Stimme.
 - Der API-Schlüssel liegt nur auf dem Entwickler-Rechner (`.env`, nicht im Git) und **nie** auf den Werkstatt-PCs.
 - Jede Audiodatei wird anhand von Text + Stimme wiedererkannt; nur **neue oder geänderte** Texte verbrauchen Guthaben.
-- **Lektionen aus dem Betreuer-Editor** haben zunächst keine fertigen Aufnahmen. Dafür liest die **Browser-Stimme** vor (Web Speech API; unter Windows 11 sind deutsche Stimmen offline vorhanden). Exportierte Lektionen können später durch das Skript nachvertont und als Update eingespielt werden.
+- **Lektionen aus dem Betreuer-Editor** haben zunächst keine fertigen Aufnahmen. Dafür liest die **Computerstimme von Windows** vor (Web Speech API; unter Windows 11 sind deutsche Stimmen offline vorhanden). Exportierte Lektionen können später durch das Skript nachvertont und als Update eingespielt werden.
 - **Kostenloser Tarif, Stand Dezember 2026:** 10.000 Credits pro Monat (ungefähr 10.000 Zeichen), nicht übertragbar, nur **nicht-kommerzielle Nutzung mit Namensnennung** („Stimmen: elevenlabs.io“, z. B. im Info-Bildschirm der App). Gezählt (Stand Quest 0–4, noch ohne „Eine Datei umbenennen“): **rund 32.100 Zeichen** gesprochener Text (Ilona 24.700, Klaus 7.400; dazu kommen noch Begrüßung und „Hoppla!“-Hinweise), also gut drei Monate Gratis-Kontingent. Texte mit `{name}` (6 Stück) brauchen für die Aufnahme eine Fassung ohne Namen. Der Grundbestand wird also über mehrere Monate vertont, oder man nutzt für einen Monat den günstigsten bezahlten Tarif (rund 5–6 $, 30.000 Credits, mit kommerziellen Rechten; reicht knapp nicht für alles auf einmal). Bedingungen vor dem Start auf elevenlabs.io noch einmal prüfen.
 
-**Datenspeicherung:** Im Browser (`localStorage`/IndexedDB) des jeweiligen Werkstatt-PCs. Folgen, die beachtet werden müssen:
-- Die Daten hängen an **PC + Browser**. Wechselt jemand den Platz, hilft der Export/Import (siehe Abschnitt 7).
-- **Standard-Browser: Chrome** (installiert, aktuell). Firefox ist ebenfalls vorhanden, speichert aber getrennt. Damit nicht versehentlich zwei Datenstände entstehen, startet eine **Desktop-Verknüpfung** die App immer in Chrome.
+**Datenspeicherung:** Im Windows-Konto des jeweiligen Werkstatt-PCs (`%LOCALAPPDATA%\de.medienwerkstatt.pc-werkstatt`). Folgen, die beachtet werden müssen:
+- Die Daten hängen an **PC + Windows-Konto**. Wechselt jemand den Platz, hilft der Export/Import (siehe Abschnitt 7).
+- Profile aus der früheren Web-App (Chrome) kommen per Export und Import herüber; das Dateiformat ist gleich.
 - **Alle nutzen dasselbe Windows-Konto** → Windows trennt die Personen nicht. Die App bringt deshalb eine eigene **Profilauswahl** mit: Startbildschirm mit Kacheln (Pseudonym + selbst gewähltes Bild/Symbol). Kein Passwort, um keine Hürde zu bauen; wer will, kann ein einfaches **Bilder-PIN** (drei Symbole antippen) setzen.
-- Die IT löscht Browserdaten nicht. Trotzdem gibt es eine **Sicherungs-Erinnerung** in der Betreuer-Ansicht (Schutz vor Rechnertausch, Neuinstallation, versehentlichem Löschen).
-- Weil alles über `file://` läuft, müssen Lektionen in die App eingebaut sein (kein Nachladen von Dateien) – Vite baut dafür eine einzelne, eigenständige Datei.
+- Trotzdem gibt es eine **Sicherungs-Erinnerung** in der Betreuer-Ansicht (Schutz vor Rechnertausch, Neuinstallation, versehentlichem Löschen).
+- Lektionen sind in die App eingebaut (kein Nachladen von Dateien).
 
 ## 10. Mögliche Erweiterungen (später)
 
@@ -278,15 +274,15 @@ ziel:
 - Übungsumgebung: nur simulierter Desktop (keine Sandbox, kein echter Explorer)
 - Einsatzort: nur in der Werkstatt, Daten bleiben lokal
 - Lektionen: Betreuer\*innen erstellen sie selbst über einen Editor
-- Keine Admin-Rechte, Hardware gemischt → Web-App ohne Installation
+- Keine Admin-Rechte, Hardware gemischt → Programm ohne Installation
 - Werkstatt-PCs: Windows 11 → der simulierte Desktop orientiert sich an Windows 11 (Taskleiste linksbündig wie auf den Werkstatt-PCs, neues Kontextmenü mit Symbolleiste für Ausschneiden/Kopieren/Umbenennen/Löschen, Explorer im Windows-11-Stil)
-- Browser: Chrome (Standard für die App) und Firefox, jeweils aktuell
+- Browser auf den PCs: Chrome und Firefox, jeweils aktuell (die App braucht keinen, nur WebView2)
 - Ein gemeinsames Windows-Konto für alle → Profilauswahl in der App
 - Browserdaten werden nicht gelöscht
 - Ansprache: alle werden geduzt (keine Du/Sie-Wahl)
 - Begleitfiguren: die Werkstatt-Marionetten Ilona und Klaus; Fotos dürfen verwendet und veröffentlicht werden
 - Posen-Fotos entstehen in der Werkstatt (Anleitung: `docs/Foto-Anleitung-Ilona-Klaus.pdf`)
-- Stimmen: Computerstimmen über ElevenLabs (kostenloser Tarif), vorab erzeugt; Browser-Stimme als Ersatz
+- Stimmen: Computerstimmen über ElevenLabs (kostenloser Tarif), vorab erzeugt; Computerstimme von Windows als Ersatz
 
 **Noch offen:**
 - Kommen die Stimmen „Matilda“ (Ilona) und „Will“ (Klaus) in der Werkstatt gut an? (Quest 0 gemeinsam anhören, bevor der Rest vertont wird)

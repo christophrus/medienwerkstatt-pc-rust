@@ -1,0 +1,31 @@
+# Prüft und baut das Windows-Programm bei jedem Push auf main. Das Ergebnis liegt beim Lauf unter „Artifacts“.
+name: Bauen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+      - run: cargo test --locked -p pw-kern -p pc-werkstatt -p werkzeuge
+      - run: cargo clippy --locked -p pw-kern -p pc-werkstatt -p werkzeuge -- -D warnings
+      - run: cargo clippy --locked -p pw-oberflaeche --target wasm32-unknown-unknown -- -D warnings
+      - run: cargo werkzeug bauen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PC-Werkstatt
+          path: ausgabe/
