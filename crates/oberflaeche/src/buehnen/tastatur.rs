@@ -41,7 +41,7 @@ pub fn tastatur(mut on_taste: impl FnMut(&KeyboardEvent) + 'static) -> Tastenlic
     lausche_hier(&w, "keydown", false, move |e: KeyboardEvent| {
         let key = e.key();
         let unklar = matches!(key.as_str(), "Dead" | "Unidentified" | "Process");
-        if ist_eingabefeld(&e) || e.ctrl_key() || e.meta_key() || e.alt_key() || unklar {
+        if ist_eingabefeld(&e) || e.ctrl_key() || e.meta_key() || e.alt_key() || unklar || key == "Escape" {
             return;
         }
         if zeichen(&e).is_some() || GESPERRT.contains(&key.as_str()) {

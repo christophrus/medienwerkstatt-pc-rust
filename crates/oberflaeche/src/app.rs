@@ -6,6 +6,7 @@ use pw_kern::profil::Profil;
 use pw_kern::quests::quest_fuer;
 
 use crate::helfer::frisch;
+use crate::menue::Menue;
 use crate::plattform::{setze_vollbild, startparameter};
 use crate::profile::{ProfilAssistent, ProfilWahl};
 use crate::tutor::{Ausstellungswand, FreiUeben, LektionAnsicht, QuestSzene, Sprachlog, Uebersicht};
@@ -29,7 +30,9 @@ pub fn App() -> impl IntoView {
     let ansicht = RwSignal::new(Ansicht::Start);
     let profil = gewaehltes_profil(profil_id);
 
+    // Der Startbildschirm füllt immer den ganzen Bildschirm; danach gilt die Einstellung im Profil.
     let zum_start = Callback::new(move |()| {
+        setze_vollbild(true);
         profil_id.set(None);
         ansicht.set(Ansicht::Start);
     });
@@ -56,6 +59,9 @@ pub fn App() -> impl IntoView {
             _ => Ansicht::Start,
         }
     });
+
+    let angemeldet = Memo::new(move |_| !matches!(gilt.get(), Ansicht::Start | Ansicht::Neu));
+    let unterwegs = Memo::new(move |_| angemeldet.get() && gilt.get() != Ansicht::Uebersicht);
 
     let zeichne = move |a: Ansicht| {
         let uebersicht = move || {
@@ -105,6 +111,13 @@ pub fn App() -> impl IntoView {
 
     view! {
         <div class="pw-app">
+            <Menue
+                profil=profil
+                angemeldet=angemeldet
+                unterwegs=unterwegs
+                on_uebersicht=zur_uebersicht
+                on_wechseln=zum_start
+            />
             {frisch(move || gilt.get(), zeichne)}
             {startparameter().contains("sprachlog").then(|| view! { <Sprachlog /> })}
         </div>

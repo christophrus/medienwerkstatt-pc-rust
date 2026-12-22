@@ -5,7 +5,7 @@ use pw_kern::typen::Sprecher;
 
 use super::figur::Fernseher;
 use crate::desktop::Desktop;
-use crate::profile::VollbildKnopf;
+use crate::menue::MenueKnopf;
 
 #[component]
 pub fn FreiUeben(profil: Memo<Profil>, on_uebersicht: Callback<()>) -> impl IntoView {
@@ -26,7 +26,7 @@ pub fn FreiUeben(profil: Memo<Profil>, on_uebersicht: Callback<()>) -> impl Into
                     <button class="pw-btn pw-sec" on:click=move |_| on_uebersicht.run(())>
                         "Zur Übersicht"
                     </button>
-                    <VollbildKnopf klasse="pw-btn pw-sec pw-klein" />
+                    <MenueKnopf klasse="pw-btn pw-sec pw-klein" />
                 </div>
             </aside>
         </div>

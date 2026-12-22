@@ -18,6 +18,7 @@ use web_sys::{
     SpeechSynthesisUtterance, SpeechSynthesisVoice,
 };
 
+use crate::menue::menue_offen;
 use crate::helfer::{Lauscher, Wecker, lausche};
 
 const WEIBLICH: [&str; 11] = [
@@ -496,8 +497,16 @@ impl WartenInnen {
             return;
         }
         self.netz.halt();
+        self.stelle(ms);
+    }
+
+    fn stelle(self: &Rc<Self>, ms: u32) {
         let w = self.clone();
         self.timer.stelle(ms, move || {
+            if menue_offen() {
+                // Im Menü wird gewartet.
+                return w.stelle(300);
+            }
             let f = w.fertig.take();
             if let Some(f) = f {
                 f();

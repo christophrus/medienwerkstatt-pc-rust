@@ -21,7 +21,7 @@ use super::sprache::{self, Warten, sprich, sprich_und_warte, spricht_gerade};
 use crate::buehnen::Spiel;
 use crate::desktop::Desktop;
 use crate::helfer::{Geteilt, Wecker, frisch, geteilt, lausche_hier, trifft, wecker};
-use crate::profile::VollbildKnopf;
+use crate::menue::{MenueKnopf, menue_offen};
 use crate::zustand::{markiere_erledigt, merke_letzte, waehle};
 
 const IDLE_MS: u32 = 60_000;
@@ -194,6 +194,8 @@ fn idle_neu(a: &Geteilt<Ablauf>) {
     a.idle_timer.stelle(if ohne_klick { IDLE_OHNE_KLICK_MS } else { IDLE_MS }, move || {
         let s = b.jetzt();
         if s.phase != Phase::Schritt {
+        } else if menue_offen() {
+            idle_neu(&b);
         } else if !ohne_klick {
             b.aendere(|s| s.idle = true);
         } else if s.hilfe == 0 {
@@ -531,8 +533,8 @@ pub fn LektionAnsicht(
                 return;
             }
             e.stop_immediate_propagation();
-            // Vollbild lässt sich trotzdem jederzeit verlassen.
-            if !matches!(e.key().as_str(), "Escape" | "F11") {
+            // Das Menü lässt sich trotzdem jederzeit öffnen.
+            if e.key() != "Escape" {
                 e.prevent_default();
             }
         });
@@ -821,7 +823,7 @@ pub fn LektionAnsicht(
                                     </button>
                                 }
                             })
-                    }} <VollbildKnopf klasse="pw-btn pw-sec pw-klein" />
+                    }} <MenueKnopf klasse="pw-btn pw-sec pw-klein" />
                 </div>
             </aside>
 

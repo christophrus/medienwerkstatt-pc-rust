@@ -9,7 +9,8 @@ use pw_kern::weg::{alle_erledigt, naechste_vorhandene, quest_fertig, quest_vorha
 
 use super::figur::{Fernseher, Stempel};
 use super::wand::Wand;
-use crate::profile::{Einstellungen, Fusszeile, VollbildKnopf};
+use crate::menue::{MenueKnopf, oeffne_einstellungen};
+use crate::profile::Fusszeile;
 
 /// Noch nie eine Aufgabe geöffnet: Dann gibt es nichts „weiterzumachen“.
 fn ist_neu(p: &Profil) -> bool {
@@ -52,7 +53,6 @@ pub fn Uebersicht(
     on_wand: Callback<()>,
     on_wechseln: Callback<()>,
 ) -> impl IntoView {
-    let einstellungen = RwSignal::new(false);
     // Lernstand beim Öffnen: Hier ändert er sich nur durch einen Import in den Einstellungen.
     let stand = Memo::new(move |_| {
         let mut p = profil.get();
@@ -146,10 +146,10 @@ pub fn Uebersicht(
                         <button class="pw-btn pw-sec pw-small" on:click=move |_| on_wand.run(())>
                             "🖼️ Meine Ausstellungswand"
                         </button>
-                        <button class="pw-btn pw-sec pw-small" on:click=move |_| einstellungen.set(true)>
+                        <button class="pw-btn pw-sec pw-small" on:click=|_| oeffne_einstellungen()>
                             "⚙ Einstellungen"
                         </button>
-                        <VollbildKnopf klasse="pw-btn pw-sec pw-small" auch_an=true />
+                        <MenueKnopf klasse="pw-btn pw-sec pw-small" />
                         <button class="pw-btn pw-sec pw-small" on:click=move |_| on_wechseln.run(())>
                             "Profil wechseln"
                         </button>
@@ -169,14 +169,6 @@ pub fn Uebersicht(
 
                 <Fusszeile />
             </div>
-            {move || {
-                einstellungen
-                    .get()
-                    .then(|| {
-                        let zu = Callback::new(move |()| einstellungen.set(false));
-                        view! { <Einstellungen profil=profil on_zu=zu on_geloescht=on_wechseln /> }
-                    })
-            }}
         </div>
     }
 }

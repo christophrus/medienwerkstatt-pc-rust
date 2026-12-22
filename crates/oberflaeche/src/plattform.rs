@@ -1,8 +1,6 @@
 //! Alles, was vom Programmfenster abhängt: Vollbild, Dateien, Kontextmenü.
 //! Im Windows-Programm übernimmt das die Hülle (crates/app). In der Vorschau im Browser gehen die Wege des Browsers.
 
-use std::sync::LazyLock;
-
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
@@ -17,7 +15,7 @@ extern "C" {
 }
 
 /// Läuft die Oberfläche im Windows-Programm?
-fn im_programm() -> bool {
+pub fn im_programm() -> bool {
     js_sys::Reflect::has(&window(), &"__TAURI__".into()).unwrap_or(false)
 }
 
@@ -31,24 +29,11 @@ fn werte(liste: &[(&str, JsValue)]) -> JsValue {
 
 // ---------- Vollbild ----------
 
-static VOLLBILD: LazyLock<ArcRwSignal<bool>> = LazyLock::new(|| ArcRwSignal::new(false));
-
-/// Ist gerade Vollbild?
-pub fn vollbild() -> bool {
-    VOLLBILD.get()
-}
-
-pub fn vollbild_moeglich() -> bool {
-    im_programm() || document().fullscreen_enabled()
-}
-
 /// Im Browser nur direkt in einem Klick aufrufen. Klappt es nicht, bleibt einfach das Fenster.
 pub fn setze_vollbild(an: bool) {
     if im_programm() {
         spawn_local(async move {
-            if invoke("setze_vollbild", werte(&[("an", an.into())])).await.is_ok() {
-                VOLLBILD.set(an);
-            }
+            let _ = invoke("setze_vollbild", werte(&[("an", an.into())])).await;
         });
     } else if an && document().fullscreen_element().is_none() {
         if let Some(e) = document().document_element() {
@@ -59,53 +44,33 @@ pub fn setze_vollbild(an: bool) {
     }
 }
 
-fn frage_vollbild() {
-    if im_programm() {
-        spawn_local(async {
-            if let Ok(an) = invoke("ist_vollbild", werte(&[])).await {
-                VOLLBILD.set(an.is_truthy());
-            }
-        });
-    } else {
-        VOLLBILD.set(document().fullscreen_element().is_some());
-    }
+/// Schließt das Programmfenster (im Browser ohne Wirkung).
+pub fn beende() {
+    spawn_local(async {
+        let _ = invoke("beende", JsValue::UNDEFINED).await;
+    });
 }
 
 /// Einmal beim Programmstart aufrufen, vor allen anderen Hörern.
 pub fn starte() {
-    let mut hoerer = vec![
-        lausche(&window(), "resize", false, |_: web_sys::Event| frage_vollbild()),
-        lausche(&document(), "fullscreenchange", false, |_: web_sys::Event| frage_vollbild()),
-    ];
-    if im_programm() {
-        frage_vollbild();
-        hoerer.push(lausche(&window(), "keydown", true, |e: KeyboardEvent| match e.key().as_str() {
-            "F11" => {
+    if !im_programm() {
+        return;
+    }
+    let hoerer = (
+        // Vollbild gibt es nur über die Einstellungen, nicht über die Taste des eingebauten Browsers.
+        lausche(&window(), "keydown", true, |e: KeyboardEvent| {
+            if e.key() == "F11" {
                 e.prevent_default();
-                if !e.repeat() {
-                    setze_vollbild(!VOLLBILD.get_untracked());
-                }
             }
-            // Esc schließt zuerst Menüs, Fenster und Eingaben. Nur wenn es dort nichts zu tun gab, endet das Vollbild.
-            "Escape" if VOLLBILD.get_untracked() => queue_macrotask(move || {
-                if !e.default_prevented() {
-                    setze_vollbild(false);
-                }
-            }),
-            _ => {}
-        }));
+        }),
         // Das Menü des eingebauten Browsers („Neu laden“, „Untersuchen“ …) würde beim Üben verwirren.
-        hoerer.push(lausche(&window(), "contextmenu", false, |e: MouseEvent| {
+        lausche(&window(), "contextmenu", false, |e: MouseEvent| {
             if !ist_eingabefeld(&e) {
                 e.prevent_default();
             }
-        }));
-    }
+        }),
+    );
     std::mem::forget(hoerer); // gelten, solange das Programm läuft
-}
-
-fn queue_macrotask(f: impl FnOnce() + 'static) {
-    set_timeout(f, std::time::Duration::ZERO);
 }
 
 // ---------- Dateien und Drucken ----------

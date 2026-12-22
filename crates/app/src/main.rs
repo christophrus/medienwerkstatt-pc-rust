@@ -15,8 +15,8 @@ fn setze_vollbild(fenster: WebviewWindow, an: bool) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn ist_vollbild(fenster: WebviewWindow) -> bool {
-    fenster.is_fullscreen().unwrap_or(false)
+fn beende(fenster: WebviewWindow) -> Result<(), String> {
+    fenster.close().map_err(|e| e.to_string())
 }
 
 /// Legt eine Datei im Ordner „Downloads“ ab. Vorhandene Dateien bleiben unberührt.
@@ -37,14 +37,17 @@ fn startseite(parameter: impl Iterator<Item = String>) -> String {
 
 fn starte() -> tauri::Result<()> {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![setze_vollbild, ist_vollbild, speichere_download])
+        .invoke_handler(tauri::generate_handler![setze_vollbild, beende, speichere_download])
         .setup(|app| {
             let seite = startseite(std::env::args().skip(1));
+            // Der bloße Übungs-Desktop hat kein Menü, also auch keinen Ausgang aus dem Vollbild.
+            let vollbild = !seite.contains("nur-desktop");
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App(seite.into()))
                 .title("PC-Werkstatt")
                 .inner_size(1280.0, 800.0)
                 .min_inner_size(900.0, 600.0)
                 .maximized(true)
+                .fullscreen(vollbild)
                 .build()?;
             Ok(())
         })

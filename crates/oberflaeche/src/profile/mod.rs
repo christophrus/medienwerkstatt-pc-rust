@@ -1,17 +1,16 @@
 //! Profile wählen, anlegen, einstellen und auf einen anderen PC mitnehmen.
 
-mod vollbild;
-
 use leptos::html::Input;
 use leptos::prelude::*;
 use pw_kern::profil::{ImportErgebnis, NAME_MAX, Profil, SYMBOLE};
 use pw_kern::sprechtexte::AUFNAHMEN;
+use pw_kern::store;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 
 use crate::helfer::fokus_am_anfang;
+use crate::menue::MenueKnopf;
 use crate::plattform::{setze_vollbild, speichere_download};
 use crate::zustand::{aendere_profil, alle_profile, importiere_profil, lege_profil_an, loesche_profil};
-pub use vollbild::VollbildKnopf;
 
 /// Fußzeile mit Namensnennung (Bedingung von ElevenLabs im kostenlosen Tarif)
 #[component]
@@ -99,7 +98,7 @@ pub fn ProfilWahl(on_wahl: Callback<Profil>, on_neu: Callback<()>) -> impl IntoV
     };
     view! {
         <div class="pw-scroll">
-            <VollbildKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
+            <MenueKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
             <div class="pw-page">
                 <h1 class="pw-h1">"Willkommen in der PC-Werkstatt"</h1>
                 <p class="pw-lead">{begruessung}</p>
@@ -202,7 +201,7 @@ pub fn ProfilAssistent(on_fertig: Callback<Profil>, on_abbruch: Callback<()>) ->
 
     view! {
         <div class="pw-scroll">
-            <VollbildKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
+            <MenueKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
             <div class="pw-center">
                 <div
                     class="pw-steps"
@@ -319,7 +318,10 @@ pub fn Einstellungen(profil: Memo<Profil>, on_zu: Callback<()>, on_geloescht: Ca
                     {auswahl(
                         Memo::new(move |_| profil.with(|p| p.doppelklick_ms)),
                         [(600, "Normal"), (900, "Langsam"), (1300, "Sehr langsam")],
-                        move |v| aendere_profil(&id(), |p| p.doppelklick_ms = v),
+                        move |v| {
+                            aendere_profil(&id(), |p| p.doppelklick_ms = v);
+                            store::set_doppelklick_ms(v); // gilt sofort, auch mitten in einer Übung
+                        },
                     )}
                     <p class="pw-hint">
                         "Bei „Sehr langsam“ darfst du dir beim zweiten Klick viel Zeit lassen."
@@ -337,7 +339,7 @@ pub fn Einstellungen(profil: Memo<Profil>, on_zu: Callback<()>, on_geloescht: Ca
                         },
                     )}
                     <p class="pw-hint">
-                        "Bei „An“ füllt die PC-Werkstatt den ganzen Bildschirm, sobald du dein Profil anklickst."
+                        "Bei „Aus“ läuft die PC-Werkstatt in einem Fenster, sobald du dein Profil anklickst."
                     </p>
                 </div>
 

@@ -13,7 +13,7 @@ use super::figur::Fernseher;
 use super::sprache::{self, Warten, sprich, sprich_und_warte};
 use super::wand::Wand;
 use crate::helfer::{geteilt, wecker};
-use crate::profile::VollbildKnopf;
+use crate::menue::MenueKnopf;
 
 #[component]
 pub fn QuestSzene(
@@ -94,7 +94,7 @@ pub fn QuestSzene(
 
     view! {
         <div class="pw-szene" role="region" aria-label=if ende { "Ende der Station" } else { "Anfang der Station" }>
-            <VollbildKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
+            <MenueKnopf klasse="pw-btn pw-sec pw-small pw-ecke" />
             <div class="pw-szene-kopf">{format!("Station {}: {}", quest.nummer, quest.titel)}</div>
             {move || {
                 if feier.get() {
