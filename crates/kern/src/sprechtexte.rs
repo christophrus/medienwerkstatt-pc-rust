@@ -1,5 +1,7 @@
 //! Alle Texte, die in einer Station vorgelesen werden, mit Figur. Grundlage für `cargo werkzeug vertonen`.
 
+use std::sync::LazyLock;
+
 use serde::{Deserialize, Serialize};
 
 use crate::lektionen::lektion;
@@ -15,6 +17,10 @@ pub struct Aufnahme {
     pub text: String,
     pub datei: String,
 }
+
+/// Alle fertigen Aufnahmen (erzeugt mit `cargo werkzeug vertonen`)
+pub static AUFNAHMEN: LazyLock<Vec<Aufnahme>> =
+    LazyLock::new(|| serde_json::from_str(include_str!("../daten/aufnahmen.json")).expect("aufnahmen.json ist gültig"));
 
 /// `None`: Diese Station gibt es nicht.
 pub fn sprechtexte(quest: &str) -> Option<Vec<Satz>> {
