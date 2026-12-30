@@ -1,21 +1,22 @@
-# Prüft und baut das Windows-Programm bei jedem Push auf main. Das Ergebnis liegt beim Lauf unter „Artifacts“.
-name: Bauen
+# Prüft und baut das Windows-Programm und legt es als Release ab.
+# Start von Hand: auf GitHub „Actions“ → „Release bauen“ → „Run workflow“.
+name: Release bauen
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # Release anlegen
 
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -25,7 +26,19 @@ jobs:
       - run: cargo clippy --locked -p pw-kern -p pc-werkstatt -p werkzeuge -- -D warnings
       - run: cargo clippy --locked -p pw-oberflaeche --target wasm32-unknown-unknown -- -D warnings
       - run: cargo werkzeug bauen
-      - uses: actions/upload-artifact@v4
-        with:
-          name: PC-Werkstatt
-          path: ausgabe/
+      # Name: Version aus Cargo.toml und laufende Nummer, z. B. v0.2.0-2
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          name="v$version-$GITHUB_RUN_NUMBER"
+          cat > hinweise.md <<'EOF'
+          **PC-Werkstatt.exe** herunterladen und doppelklicken. Es ist keine Installation nötig.
+
+          - Braucht Microsoft Edge WebView2 (bei Windows 11 dabei).
+          - Die Datei ist nicht signiert. Windows SmartScreen kann beim ersten Start warnen.
+          - `Sandbox-Pruefung.exe` prüft nur, ob ein PC Windows Sandbox kann. Für die Lernsoftware wird sie nicht gebraucht.
+          EOF
+          gh release create "$name" ausgabe/PC-Werkstatt.exe ausgabe/Sandbox-Pruefung.exe \
+            --target "$GITHUB_SHA" --title "PC-Werkstatt $name" --notes-file hinweise.md

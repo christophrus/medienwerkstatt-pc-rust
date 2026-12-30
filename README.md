@@ -57,6 +57,10 @@ cargo test
 
 Der Test `original` in `crates/kern` spielt tausende aufgezeichnete Handgriffe nach und vergleicht jeden Zustand mit dem der früheren TypeScript-Fassung.
 
+## Release auf GitHub
+
+Auf GitHub unter „Actions“ → „Release bauen“ → „Run workflow“ starten. Der Lauf testet und baut alles und legt die fertigen Programme unter „Releases“ ab, z. B. als `v0.2.0-2` (Version aus `Cargo.toml` und laufende Nummer). Bei einem Push startet nichts von selbst.
+
 ## Vertonen
 
 Ilona und Klaus sprechen mit vorab erzeugten Aufnahmen (bisher Quest 0), sonst mit der Computerstimme von Windows. Stimmen und Einstellungen stehen in `crates/werkzeuge/daten/stimmen.json`, der ElevenLabs-Schlüssel in der Umgebungsvariable `ELEVENLABS_API_KEY` oder in `.env` (nie ins Git).
