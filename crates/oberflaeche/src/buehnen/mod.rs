@@ -7,6 +7,8 @@ mod q2;
 mod tastatur;
 mod zeige_bild;
 
+pub use tastatur::BILDTASTATUR;
+
 use leptos::prelude::*;
 use pw_kern::typen::SpielId;
 

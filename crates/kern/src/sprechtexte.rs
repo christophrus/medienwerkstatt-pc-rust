@@ -13,6 +13,9 @@ pub const GUT_GEMACHT: &str = "Gut gemacht!";
 /// Kommt am Ende der letzten Aufgabe ohne Klicken: Ab jetzt geht es nicht mehr alles von allein weiter.
 pub const KNOPF_ERKLAERUNG: &str = "Klicken kannst du jetzt! Darum gibt es ab jetzt unten rechts einen Knopf. Wenn es nicht weitergeht, schau immer dort nach. Klick jetzt auf „Weiter zur nächsten Aufgabe“.";
 
+/// Wenn jemand die Tasten auf dem gezeichneten Bild anklickt
+pub const ECHTE_TASTATUR: &str = "Die Tastatur auf dem Bildschirm ist nur ein Bild. Sie hilft dir beim Suchen. Drück die Taste bitte auf deiner echten Tastatur, die vor dir steht.";
+
 /// Eine fertige Tonaufnahme (Eintrag in daten/aufnahmen.json)
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Aufnahme {
@@ -50,6 +53,9 @@ pub fn sprechtexte(quest: &str) -> Option<Vec<Satz>> {
         if l.ohne_klick && !folge_vorhanden(&l.id).and_then(lektion).is_some_and(|n| n.ohne_klick) {
             sag(Sprecher::Ilona, KNOPF_ERKLAERUNG);
         }
+    }
+    if quest.id == "q2" {
+        sag(Sprecher::Ilona, ECHTE_TASTATUR);
     }
     quest.ende.iter().for_each(|x| sag(x.sprecher, &x.text));
     // Die Feier spricht, wer zuletzt dran war.

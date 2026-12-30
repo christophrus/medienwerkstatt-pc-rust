@@ -66,6 +66,9 @@ pub fn tastatur(mut on_taste: impl FnMut(&KeyboardEvent) + 'static) -> Tastenlic
     Tastenlicht { licht, umschalt }
 }
 
+/// Name im Ereignis „geklickt“, wenn jemand die gezeichnete Tastatur anklickt
+pub const BILDTASTATUR: &str = "Bildtastatur";
+
 const REIHEN: [&str; 3] = ["qwertzuiopü", "asdfghjklöä", "yxcvbnmß"];
 
 /// Vereinfachte, große Bildschirm-Tastatur
@@ -101,8 +104,29 @@ pub fn Bildtastatur(
     };
     let breit = move |id: &str, z: &str, name| taste(id.into(), "bn-tk-breit", z.into(), name);
 
+    // Wer auf das Bild klickt, statt zu tippen, sieht es direkt dort (Ilona sagt es auch, siehe tutor/lektion.rs).
+    let geklickt = RwSignal::new(false);
+    Effect::new(move |_| {
+        if licht.licht.with(Option::is_some) {
+            geklickt.set(false);
+        }
+    });
+    let auf_bild = move |_| {
+        geklickt.set(true);
+        emit(Ereignis::mit_name(EreignisTyp::Geklickt, BILDTASTATUR));
+    };
+
     view! {
-        <div class="bn-tastatur">
+        <div class="bn-tastatur" on:pointerdown=auf_bild>
+            <div class=move || if geklickt.get() { "bn-tk-hinweis bn-tk-hinweis-an" } else { "bn-tk-hinweis" }>
+                {move || {
+                    if geklickt.get() {
+                        "Das ist nur ein Bild. Drück auf deine echte Tastatur!"
+                    } else {
+                        "Nur ein Bild zum Suchen. Gedrückt wird auf der echten Tastatur."
+                    }
+                }}
+            </div>
             {REIHEN
                 .into_iter()
                 .enumerate()

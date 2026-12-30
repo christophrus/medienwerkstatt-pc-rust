@@ -9,7 +9,7 @@ use pw_kern::bedingungen::erfuellt;
 use pw_kern::lektionen::lektion as finde_lektion;
 use pw_kern::profil::Profil;
 use pw_kern::quests::{fuelle, quest_fuer};
-use pw_kern::sprechtexte::{GUT_GEMACHT, KNOPF_ERKLAERUNG};
+use pw_kern::sprechtexte::{ECHTE_TASTATUR, GUT_GEMACHT, KNOPF_ERKLAERUNG};
 use pw_kern::store::{self, mit};
 use pw_kern::typen::{Buehne, Ereignis, EreignisTyp, Lektion, Quest, Satz, Sprecher};
 use pw_kern::weg::{folge_vorhanden, knopf_noch_neu, quest_fertig, vorher_in_quest};
@@ -21,7 +21,7 @@ use super::quest_szene::QuestSzene;
 use super::sprache::{self, Warten, sprich, sprich_und_warte, spricht_gerade};
 use super::warten::WarteText;
 use super::zeiger;
-use crate::buehnen::Spiel;
+use crate::buehnen::{BILDTASTATUR, Spiel};
 use crate::desktop::Desktop;
 use crate::helfer::{Geteilt, Wecker, frisch, geteilt, lausche_hier, trifft, wecker};
 use crate::menue::{MenueKnopf, angehalten, menue_offen};
@@ -126,6 +126,8 @@ struct Ablauf {
     nachhol: RefCell<Vec<Ereignis>>,
     /// Höchster Zählerstand der Übung. Wer schneller ist als die Anleitung, muss nichts doppelt machen.
     zaehler: Cell<u32>,
+    /// Jemand hat die gezeichnete Tastatur angeklickt. Gilt, bis eine echte Taste gedrückt wird.
+    bild_geklickt: ArcRwSignal<bool>,
     gut_timer: Geteilt<Wecker>,
     idle_timer: Geteilt<Wecker>,
 }
@@ -163,6 +165,7 @@ impl Ablauf {
             war_fertig: Cell::new(quest.is_none_or(|q| profil.with_untracked(|p| quest_fertig(q, &p.erledigt)))),
             nachhol: RefCell::default(),
             zaehler: Cell::new(0),
+            bild_geklickt: ArcRwSignal::new(false),
             gut_timer: wecker(),
             idle_timer: wecker(),
             lektion,
@@ -265,6 +268,22 @@ fn pruefe(a: &Geteilt<Ablauf>, ev: Option<&Ereignis>) {
         return;
     }
     idle_neu(a);
+    let schon_geklickt = a.bild_geklickt.get_untracked();
+    match ev {
+        Some(e) if e.typ == EreignisTyp::Geklickt && e.name.as_deref() == Some(BILDTASTATUR) && !s.gut => {
+            // Beim ersten Mal wird der Abweg vorgelesen, bei weiteren Klicks wird wiederholt.
+            if !schon_geklickt {
+                a.bild_geklickt.set(true);
+            } else if a.vorlesen() && !untrack(spricht_gerade) {
+                sprich(&[ECHTE_TASTATUR], Sprecher::Ilona);
+            }
+        }
+        Some(e) if e.typ == EreignisTyp::Taste && schon_geklickt => {
+            sprache::stoppe();
+            a.bild_geklickt.set(false);
+        }
+        _ => {}
+    }
     if let Some(Ereignis { typ: EreignisTyp::SpielFortschritt, wert: Some(w), .. }) = ev {
         a.zaehler.set(a.zaehler.get().max(*w));
     }
@@ -289,6 +308,7 @@ impl Ablauf {
         self.stumm.set(true);
         self.nachhol.take();
         self.zaehler.set(0);
+        self.bild_geklickt.set(false);
         store::load_lesson(&self.lektion.start);
         store::set_doppelklick_ms(self.profil.with_untracked(|p| p.doppelklick_ms));
         self.stumm.set(false);
@@ -463,9 +483,19 @@ pub fn LektionAnsicht(
     // Aus Versehen woanders gelandet? Dann führt die Begleitung sofort zurück: Hinweistext, Rahmen und zeigende Hand.
     let a1 = a.clone();
     let abweg = waehle(move |st| abweg(&a1.lektion, am_schritt.get()?, st));
-    let abweg: Memo<Option<Abweg>> = Memo::new(move |_| if zeigt_einwurf.get() { None } else { abweg.get() });
+    // Oder die gezeichnete Tastatur angeklickt?
+    let bild_geklickt = a.bild_geklickt.clone();
+    let bild_abweg = Memo::new(move |_| bild_geklickt.get() && am_schritt.get().is_some());
+    let abweg: Memo<Option<Abweg>> = Memo::new(move |_| match (zeigt_einwurf.get(), bild_abweg.get()) {
+        (true, _) => None,
+        (_, true) => Some(Abweg { text: ECHTE_TASTATUR.into(), ziele: vec![], vorrang: true }),
+        _ => abweg.get(),
+    });
 
-    let zuhoeren = Memo::new(move |_| spricht_gerade() && am_schritt.get().is_some() && !zeigt_einwurf.get());
+    // Beim Tastatur-Hinweis darf man sofort tippen.
+    let zuhoeren = Memo::new(move |_| {
+        spricht_gerade() && am_schritt.get().is_some() && !zeigt_einwurf.get() && !bild_abweg.get()
+    });
     // Solange Ilona oder Klaus sprechen, bleibt die Übungsfläche zu – erst zuhören, dann handeln.
     let gesperrt = Memo::new(move |_| phase.get() != Phase::Schritt || zeigt_einwurf.get() || zuhoeren.get());
     let modus = Memo::new(move |_| {
@@ -680,9 +710,17 @@ pub fn LektionAnsicht(
                     <div class="pw-dran pw-dran-du" role="status">
                         <span class="pw-dran-gross">"Du bist dran!"</span>
                         <span class="pw-dran-klein">
-                            <span aria-hidden="true">"◀ "</span>
+                            // Kein „Links“ bei der Tastatur: Sonst klicken manche auf die gezeichneten Tasten.
                             {move || {
-                                if tastatur() { "Links, mit der Tastatur ⌨️" } else { "Links, mit der Maus 🖱️" }
+                                if tastatur() {
+                                    "Tipp auf deiner Tastatur ⌨️".into_any()
+                                } else {
+                                    view! {
+                                        <span aria-hidden="true">"◀ "</span>
+                                        "Links, mit der Maus 🖱️"
+                                    }
+                                        .into_any()
+                                }
                             }}
                         </span>
                     </div>
