@@ -1,6 +1,8 @@
 //! Alles, was vom Programmfenster abhängt: Vollbild, Dateien, Kontextmenü.
 //! Im Windows-Programm übernimmt das die Hülle (crates/app). In der Vorschau im Browser gehen die Wege des Browsers.
 
+use std::sync::LazyLock;
+
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
@@ -51,6 +53,47 @@ pub fn beende() {
     });
 }
 
+// ---------- Neue Versionen ----------
+
+/// Eine neuere Version von GitHub
+#[derive(Clone, PartialEq)]
+pub struct Neu {
+    pub version: String,
+    /// Schon eingerichtet, gilt ab dem nächsten Start. Sonst darf das Programm seine Datei nicht ändern.
+    pub bereit: bool,
+}
+
+static VERSION: LazyLock<ArcRwSignal<Option<String>>> = LazyLock::new(|| ArcRwSignal::new(None));
+static NEU: LazyLock<ArcRwSignal<Option<Neu>>> = LazyLock::new(|| ArcRwSignal::new(None));
+
+/// Version des laufenden Programms (im Browser unbekannt)
+pub fn version() -> Option<String> {
+    VERSION.get()
+}
+
+pub fn neue_version() -> Option<Neu> {
+    NEU.get()
+}
+
+/// Fragt die Hülle; das Laden dauert, die Oberfläche läuft währenddessen normal weiter.
+fn suche_update() {
+    spawn_local(async {
+        VERSION.set(invoke("version", JsValue::UNDEFINED).await.ok().and_then(|v| v.as_string()));
+        let Ok(neu) = invoke("suche_update", JsValue::UNDEFINED).await else { return };
+        let feld = |name: &str| js_sys::Reflect::get(&neu, &name.into()).ok();
+        if let Some(version) = feld("version").and_then(|v| v.as_string()) {
+            NEU.set(Some(Neu { version, bereit: feld("bereit").is_some_and(|b| b.is_truthy()) }));
+        }
+    });
+}
+
+/// Beendet das Programm und startet die neue Version.
+pub fn starte_neu() {
+    spawn_local(async {
+        let _ = invoke("starte_neu", JsValue::UNDEFINED).await;
+    });
+}
+
 /// Einmal beim Programmstart aufrufen, vor allen anderen Hörern.
 pub fn starte() {
     if !im_programm() {
@@ -71,6 +114,7 @@ pub fn starte() {
         }),
     );
     std::mem::forget(hoerer); // gelten, solange das Programm läuft
+    suche_update();
 }
 
 // ---------- Dateien und Drucken ----------

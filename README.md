@@ -39,7 +39,16 @@ Gut zu wissen:
 
 Das Programm startet im **Vollbild**. Esc (neben den Übungen auch „☰ Menü“) öffnet das Menü mit Einstellungen und „PC-Werkstatt beenden“. Das Vollbild lässt sich nur in den Einstellungen abschalten (pro Profil, gilt ab dem Anklicken des Profils).
 
-Startparameter: `--sprachlog` zeigt unten links ein Protokoll der Sprachausgabe (welcher Satz wann angefordert wurde, wann er startete und warum er endete). `--nur-desktop` zeigt nur den Übungs-Desktop.
+Startparameter: `--sprachlog` zeigt unten links ein Protokoll der Sprachausgabe (welcher Satz wann angefordert wurde, wann er startete und warum er endete). `--nur-desktop` zeigt nur den Übungs-Desktop. `--ohne-update` schaltet die Suche nach neuen Versionen ab.
+
+## Updates
+
+Programme aus einem **GitHub-Release** suchen bei jedem Start im Hintergrund nach einer neuen Version, laden sie und tauschen ihre eigene Datei aus. Die neue Version gilt ab dem nächsten Start; auf dem Startbildschirm gibt es dafür auch den Knopf „Jetzt neu starten“. Übungen werden nie unterbrochen. Welche Version läuft, steht unten auf dem Startbildschirm.
+
+- Der Ordner mit der `.exe` muss **beschreibbar** sein. Ist er es nicht, steht unten „Neue Version … ließ sich nicht einrichten“, und die Datei muss von Hand ausgetauscht werden.
+- Ohne Internet passiert nichts, das Programm läuft normal.
+- **Selbst gebaute** Programme (`cargo werkzeug bauen`) suchen nicht. Für die Werkstatt-PCs also die Datei aus dem Release nehmen.
+- Releases bis `v0.2.0-2` können das noch nicht und müssen einmal von Hand ersetzt werden.
 
 ## Entwickeln
 
@@ -59,7 +68,7 @@ Der Test `original` in `crates/kern` spielt tausende aufgezeichnete Handgriffe n
 
 ## Release auf GitHub
 
-Auf GitHub unter „Actions“ → „Release bauen“ → „Run workflow“ starten. Der Lauf testet und baut alles und legt die fertigen Programme unter „Releases“ ab, z. B. als `v0.2.0-2` (Version aus `Cargo.toml` und laufende Nummer). Bei einem Push startet nichts von selbst.
+Auf GitHub unter „Actions“ → „Release bauen“ → „Run workflow“ starten. Der Lauf testet und baut alles und legt die fertigen Programme unter „Releases“ ab, z. B. als `v0.2.0-2` (Version aus `Cargo.toml` und laufende Nummer). Bei einem Push startet nichts von selbst. **Jedes neue Release kommt beim nächsten Start auf alle Werkstatt-PCs** (über die Datei `update.json` darin). Ein fehlerhaftes Release ersetzt man durch ein neueres; zurück zu einer älteren Version gehen die Programme nicht.
 
 ## Vertonen
 

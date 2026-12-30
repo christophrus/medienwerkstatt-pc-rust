@@ -11,7 +11,7 @@ Windows-Programm in Rust. Die Oberfläche ist mit [Leptos](https://leptos.dev) g
 | `crates/oberflaeche/src/buehnen/` | Übungen für Quest 0–2 (Maus und Tastatur) |
 | `crates/oberflaeche/src/tutor/`, `src/profile/`, `src/app.rs` | Lektions-Ablauf, Ilona und Klaus, Sprachausgabe, Profile, Wechsel der Ansichten |
 | `crates/oberflaeche/statisch/` | `index.html`, CSS, Bilder und Aufnahmen; wandern unverändert ins Programm |
-| `crates/app/` | Die Hülle: Fenster, Vollbild, Datei in „Downloads“ ablegen |
+| `crates/app/` | Die Hülle: Fenster, Vollbild, Datei in „Downloads“ ablegen, neue Versionen von GitHub holen (`update.rs`, `netz.rs`) |
 | `crates/werkzeuge/` | `cargo werkzeug …` (bauen, vorschau, vertonen, foto-anleitung) und `Sandbox-Pruefung.exe` |
 
 Beim Bauen entsteht zuerst `dist/` (Oberfläche), dann die Hülle, die `dist/` einbettet.

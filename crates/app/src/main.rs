@@ -2,12 +2,17 @@
 //!
 //! Startparameter:
 //!   --sprachlog     zeigt unten links ein Protokoll der Sprachausgabe
+//!   --ohne-update   sucht nicht nach einer neuen Version
 //!   --nur-desktop   nur der Übungs-Desktop, ohne Begleitung (zum Testen)
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod dateien;
+mod netz;
+mod update;
 
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{AppHandle, Manager, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+
+use update::Update;
 
 #[tauri::command]
 fn setze_vollbild(fenster: WebviewWindow, an: bool) -> Result<(), String> {
@@ -26,6 +31,26 @@ fn speichere_download(app: AppHandle, name: String, inhalt: String) -> Result<()
     dateien::speichere_neu(&ordner, &name, &inhalt).map(drop).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn version() -> String {
+    update::version()
+}
+
+/// Sucht eine neue Version und richtet sie gleich ein. Läuft neben dem Fenster her.
+#[tauri::command(async)]
+fn suche_update(update: State<Update>) -> Option<update::Neu> {
+    update.suche()
+}
+
+/// Startet die eben eingerichtete Version und beendet diese.
+#[tauri::command]
+fn starte_neu(app: AppHandle, update: State<Update>) -> Result<(), String> {
+    let programm = update.programm.as_ref().ok_or("Programmdatei unbekannt")?;
+    std::process::Command::new(programm).args(std::env::args_os().skip(1)).spawn().map_err(|e| e.to_string())?;
+    app.exit(0);
+    Ok(())
+}
+
 /// Startseite samt den Startparametern, die die Oberfläche kennt
 fn startseite(parameter: impl Iterator<Item = String>) -> String {
     let bekannt: Vec<_> = parameter
@@ -37,7 +62,8 @@ fn startseite(parameter: impl Iterator<Item = String>) -> String {
 
 fn starte() -> tauri::Result<()> {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![setze_vollbild, beende, speichere_download])
+        .manage(Update::neu(std::env::args().any(|p| p == "--ohne-update")))
+        .invoke_handler(tauri::generate_handler![setze_vollbild, beende, speichere_download, version, suche_update, starte_neu])
         .setup(|app| {
             let seite = startseite(std::env::args().skip(1));
             // Der bloße Übungs-Desktop hat kein Menü, also auch keinen Ausgang aus dem Vollbild.

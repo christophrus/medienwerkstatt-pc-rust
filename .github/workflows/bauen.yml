@@ -25,7 +25,10 @@ jobs:
       - run: cargo test --locked -p pw-kern -p pc-werkstatt -p werkzeuge
       - run: cargo clippy --locked -p pw-kern -p pc-werkstatt -p werkzeuge -- -D warnings
       - run: cargo clippy --locked -p pw-oberflaeche --target wasm32-unknown-unknown -- -D warnings
+      # Die Laufnummer kommt ins Programm. Daran erkennt es, ob ein Release neuer ist.
       - run: cargo werkzeug bauen
+        env:
+          PW_BAU: ${{ github.run_number }}
       # Name: Version aus Cargo.toml und laufende Nummer, z. B. v0.2.0-2
       - name: Release anlegen
         env:
@@ -38,7 +41,8 @@ jobs:
 
           - Braucht Microsoft Edge WebView2 (bei Windows 11 dabei).
           - Die Datei ist nicht signiert. Windows SmartScreen kann beim ersten Start warnen.
+          - Sucht beim Start selbst nach neuen Versionen und richtet sie ein.
           - `Sandbox-Pruefung.exe` prüft nur, ob ein PC Windows Sandbox kann. Für die Lernsoftware wird sie nicht gebraucht.
           EOF
           gh release create "$name" ausgabe/PC-Werkstatt.exe ausgabe/Sandbox-Pruefung.exe \
-            --target "$GITHUB_SHA" --title "PC-Werkstatt $name" --notes-file hinweise.md
+            ausgabe/update.json --latest --target "$GITHUB_SHA" --title "PC-Werkstatt $name" --notes-file hinweise.md

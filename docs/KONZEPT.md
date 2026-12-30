@@ -178,7 +178,7 @@ Die Fotos werden **in der Werkstatt selbst produziert**, gemeinsam mit den Teiln
   - **Testen-Knopf:** Lektion sofort selbst durchspielen.
   - Vorlagen zum Kopieren („wie Lektion *Ordner erstellen*, nur mit anderem Namen“).
   - Mitgelieferte Lektionen bleiben schreibgeschützt; Änderungen entstehen als eigene Kopie.
-- **Datenschutz:** Pseudonyme statt Klarnamen, Daten bleiben lokal auf dem Werkstatt-PC, kein Server, keine Cloud. Es werden keine sensiblen Daten erfasst.
+- **Datenschutz:** Pseudonyme statt Klarnamen, Daten bleiben lokal auf dem Werkstatt-PC, kein Server, keine Cloud. Beim Start fragt das Programm nur GitHub nach einer neuen Version und schickt dabei keine Profildaten mit. Es werden keine sensiblen Daten erfasst.
 - **Export/Import** von Lektionen und Fortschritt als Datei (z. B. per USB-Stick auf einen anderen Werkstatt-PC übertragen, Sicherungskopie).
   - *Profile (umgesetzt):* Export in den Einstellungen, Import dort und auf dem Startbildschirm (am neuen PC gibt es ja noch kein Profil). Ist das Profil dort schon vorhanden, werden die Lernstände zusammengeführt, Geschafftes geht nie verloren. Lektionen folgen mit dem Betreuer-Editor.
 - Ausdruckbarer **Lernpass/Zertifikat** – macht Gelerntes sichtbar und kann z. B. bei Bewerbungen hilfreich sein.

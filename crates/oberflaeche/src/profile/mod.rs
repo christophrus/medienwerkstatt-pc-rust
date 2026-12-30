@@ -8,14 +8,40 @@ use pw_kern::store;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 
 use crate::helfer::fokus_am_anfang;
-use crate::plattform::{setze_vollbild, speichere_download};
+use crate::plattform::{neue_version, setze_vollbild, speichere_download, starte_neu, version};
 use crate::zustand::{aendere_profil, alle_profile, importiere_profil, lege_profil_an, loesche_profil};
 
 /// Fußzeile mit Namensnennung (Bedingung von ElevenLabs im kostenlosen Tarif)
 #[component]
 pub fn Fusszeile() -> impl IntoView {
     let stimmen = if AUFNAHMEN.is_empty() { "" } else { " · Stimmen: elevenlabs.io" };
-    view! { <p class="pw-footer">{format!("PC-Werkstatt · Prototyp{stimmen}")}</p> }
+    let version = || version().map(|v| format!(" · Version {v}"));
+    // Für die Betreuung: Hier muss die Datei von Hand ausgetauscht werden.
+    let geht_nicht = || {
+        neue_version().filter(|n| !n.bereit).map(|n| format!(" · Neue Version {} ließ sich nicht einrichten", n.version))
+    };
+    view! { <p class="pw-footer">"PC-Werkstatt · Prototyp" {version} {geht_nicht} {stimmen}</p> }
+}
+
+/// Nur auf dem Startbildschirm, damit niemand mitten in einer Übung gestört wird
+#[component]
+fn NeueVersion() -> impl IntoView {
+    move || {
+        neue_version().filter(|n| n.bereit).map(|_| {
+            view! {
+                <div class="pw-neu" role="status">
+                    <p>
+                        <b>"Es gibt eine neue Version der PC-Werkstatt."</b>
+                        <br />
+                        "Sie kommt beim nächsten Start von selbst. Du kannst auch gleich neu starten."
+                    </p>
+                    <button class="pw-btn pw-sec pw-small" on:click=|_| starte_neu()>
+                        "Jetzt neu starten"
+                    </button>
+                </div>
+            }
+        })
+    }
 }
 
 // ---------- Profil mitnehmen (Export und Import) ----------
@@ -106,6 +132,8 @@ pub fn ProfilWahl(on_wahl: Callback<Profil>, on_neu: Callback<()>) -> impl IntoV
                         <span>"Neu hier? Profil anlegen"</span>
                     </button>
                 </div>
+                // Unter den Bildern: Taucht der Hinweis auf, verrutscht beim Klicken nichts.
+                <NeueVersion />
                 <div class="pw-mitnehmen">
                     <ImportKnopf klasse="pw-btn pw-sec pw-small" wo="Klick oben auf dein Bild." meldung=meldung />
                     <p class="pw-hint" role="status">

@@ -5,6 +5,8 @@ use std::path::Path;
 use std::process::Command;
 
 use anyhow::{Context, Result, ensure};
+use serde_json::json;
+use sha2::{Digest, Sha256};
 use wasm_bindgen_cli_support::Bindgen;
 
 use crate::projekt;
@@ -63,6 +65,13 @@ pub fn alles() -> Result<()> {
         fs::copy(projekt().join(format!("target/release/{von}{}", std::env::consts::EXE_SUFFIX)), &ziel)
             .with_context(|| format!("{} lässt sich nicht schreiben. Läuft das Programm noch?", ziel.display()))?;
         println!("{} ({} KB)", ziel.display(), fs::metadata(&ziel)?.len() / 1024);
+    }
+    // Nur beim Release: Daran erkennen ältere Programme die neue Version (siehe crates/app/src/update.rs).
+    if let Ok(bau) = std::env::var("PW_BAU") {
+        let exe = fs::read(ausgabe.join("PC-Werkstatt.exe"))?;
+        let sha256: String = Sha256::digest(&exe).iter().map(|b| format!("{b:02x}")).collect();
+        let angebot = json!({ "version": format!("{}-{bau}", env!("CARGO_PKG_VERSION")), "sha256": sha256 });
+        fs::write(ausgabe.join("update.json"), format!("{angebot:#}\n"))?;
     }
     Ok(())
 }

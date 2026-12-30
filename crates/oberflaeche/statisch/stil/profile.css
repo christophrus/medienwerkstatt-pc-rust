@@ -69,6 +69,8 @@
 .pw-hint { color: var(--pw-soft); font-size: 18px; margin-top: 14px; min-height: 28px; }
 
 /* Profil von einem anderen PC holen (Startbildschirm) */
+.pw-neu { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 28px; padding: 16px 22px; border-radius: 16px; background: var(--pw-card); border: 2px solid var(--pw-line); }
+.pw-neu p { flex: 1 1 320px; margin: 0; line-height: 1.45; }
 .pw-mitnehmen { margin-top: 32px; }
 .pw-mitnehmen .pw-hint { margin-top: 8px; }
 
