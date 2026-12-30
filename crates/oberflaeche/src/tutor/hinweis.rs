@@ -2,7 +2,27 @@
 
 use leptos::prelude::*;
 
+use super::sprache::spricht_gerade;
 use crate::helfer::{alle_ms, wecker};
+
+/// So lange darf jemand den Knopf selbst suchen, bevor die Hand darauf zeigt.
+const KNOPF_HILFE_MS: u32 = 10_000;
+
+/// Wird wahr, wenn der Knopf nach dem Vorlesen (sonst nach der Lesezeit) 10 Sekunden lang nicht geklickt wurde.
+pub fn knopf_hilfe(aktiv: Memo<bool>, text: Memo<String>, vorlesen: Memo<bool>) -> Memo<bool> {
+    let da = RwSignal::new(false);
+    let timer = wecker();
+    Effect::new(move |_| {
+        timer.halt();
+        da.set(false);
+        let zeichen = text.with(|t| t.chars().count() as u32);
+        let lesezeit = if vorlesen.get() { 0 } else { zeichen * 90 };
+        if aktiv.get() && !spricht_gerade() {
+            timer.stelle(KNOPF_HILFE_MS + lesezeit, move || da.set(true));
+        }
+    });
+    Memo::new(move |_| aktiv.get() && da.get())
+}
 
 const HAND: &str = r##"<circle cx="44" cy="62" r="3.5" fill="#6b5430"/>
 <!-- Handgelenk -->
@@ -48,7 +68,13 @@ fn fenstermass(wert: Result<wasm_bindgen::JsValue, wasm_bindgen::JsValue>) -> f6
 }
 
 #[component]
-pub fn Hinweis(ziele: Vec<String>, #[prop(into)] hand: Signal<bool>) -> impl IntoView {
+pub fn Hinweis(
+    ziele: Vec<String>,
+    #[prop(into)] hand: Signal<bool>,
+    /// Für Knöpfe: von unten an den Rand zeigen, ohne Faden, damit alle Texte lesbar bleiben
+    #[prop(optional)]
+    am_rand: bool,
+) -> impl IntoView {
     let gemessen = RwSignal::new(messen(&ziele));
     alle_ms(200, move || {
         let neu = messen(&ziele);
@@ -73,7 +99,8 @@ pub fn Hinweis(ziele: Vec<String>, #[prop(into)] hand: Signal<bool>) -> impl Int
     let hand_stil = move || {
         let r = r();
         // Fingerspitze der Hand liegt bei (26, 3) im Hand-Element.
-        let (mut x, mut y) = (r.left + r.width / 2.0 - 26.0, r.top + r.height * 0.65 - 3.0);
+        let spitze = if am_rand { r.height - 14.0 } else { r.height * 0.65 };
+        let (mut x, mut y) = (r.left + r.width / 2.0 - 26.0, r.top + spitze - 3.0);
         if !da.get() {
             x = (x + 260.0).min(fenstermass(window().inner_width()) - 100.0);
             y = (y + 200.0).min(fenstermass(window().inner_height()) - 20.0);
@@ -94,7 +121,7 @@ pub fn Hinweis(ziele: Vec<String>, #[prop(into)] hand: Signal<bool>) -> impl Int
                         .then(|| {
                             view! {
                                 <div class="pw-hand" style=hand_stil>
-                                    <div class="pw-thread" />
+                                    {(!am_rand).then(|| view! { <div class="pw-thread" /> })}
                                     <div class="pw-hand-inner">
                                         <svg
                                             width="90"

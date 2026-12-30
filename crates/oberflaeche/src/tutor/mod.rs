@@ -9,6 +9,8 @@ pub mod sprache;
 mod sprachlog;
 mod uebersicht;
 mod wand;
+mod warten;
+pub mod zeiger;
 
 pub use frei::FreiUeben;
 pub use lektion::LektionAnsicht;

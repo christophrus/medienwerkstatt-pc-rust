@@ -1,7 +1,7 @@
-//! Quest-Anfang (Ilona und Klaus nebeneinander im Fernseher, Texte nacheinander)
+//! Quest-Anfang (Ilona und Klaus nebeneinander im Fernseher, Texte laufen von allein weiter, am Ende „Los geht’s“)
 //! oder Quest-Ende (Texte, danach Feier mit Wanderung des Belohnungsstücks an die Wand).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
 use leptos::html::Div;
 use leptos::prelude::*;
@@ -10,9 +10,11 @@ use pw_kern::quests::{feier_text, fuelle};
 use pw_kern::typen::{Quest, Sprecher};
 
 use super::figur::Fernseher;
+use super::hinweis::{Hinweis, knopf_hilfe};
 use super::sprache::{self, Warten, sprich, sprich_und_warte};
 use super::wand::Wand;
 use crate::helfer::{geteilt, wecker};
+use crate::menue::angehalten;
 
 #[component]
 pub fn QuestSzene(
@@ -20,7 +22,7 @@ pub fn QuestSzene(
     /// Anfang oder Ende der Station?
     ende: bool,
     profil: Memo<Profil>,
-    /// Für Menschen, die nicht klicken können: Texte laufen von allein weiter, Vorlesen immer an.
+    /// Für Menschen, die nicht klicken können: Auch „Los geht’s“ entfällt, Vorlesen immer an.
     auto: bool,
     on_fertig: Callback<()>,
     on_pause: Callback<()>,
@@ -47,29 +49,41 @@ pub fn QuestSzene(
         }
     };
 
-    // Vorlesen; im Auto-Modus zusätzlich automatisch weiter
+    // Nur „Los geht’s“ am Ende des Anfangs wartet auf einen Klick.
+    let von_allein = Memo::new(move |_| auto || ende || nr.get() + 1 < texte.len());
+
+    // Vorlesen und von allein weiter
     let warten = geteilt(RefCell::new(None::<Warten>));
-    let vorlesen = Memo::new(move |_| profil.with(|p| p.sprache));
+    let vorlesen = Memo::new(move |_| auto || profil.with(|p| p.sprache));
     let warten2 = warten.clone();
+    let mein = geteilt(Cell::new(sprache::auftrag()));
+    let mein2 = mein.clone();
     Effect::new(move |_| {
         nr.track();
         let (text, figur, laut) = (text.get_untracked(), sprecher.get_untracked(), vorlesen.get());
         drop(warten2.replace(None));
-        if text.is_empty() {
-        } else if auto {
+        if angehalten() {
+            sprache::stoppe();
+        } else if text.is_empty() {
+        } else if von_allein.get() {
             // Feier: etwas länger stehen lassen, damit man die Wanderung sieht
             let pause = if feier.get_untracked() { 3500 } else { 1500 };
-            warten2.replace(Some(sprich_und_warte(&text, figur, pause, weiter)));
+            warten2.replace(Some(sprich_und_warte(&text, figur, laut, pause, weiter)));
         } else if laut {
             sprich(&[&text], figur);
         } else {
             sprache::stoppe();
         }
+        mein2.set(sprache::auftrag());
     });
     on_cleanup(move || {
         drop(warten.replace(None));
-        sprache::stoppe();
+        // Nach der Schluss-Szene spricht die Lektion schon weiter, wenn hier abgebaut wird.
+        sprache::stoppe_nur(mein.get());
     });
+
+    let knopf_da = Memo::new(move |_| !von_allein.get() && !angehalten());
+    let hilfe = knopf_hilfe(knopf_da, text, vorlesen);
 
     let figur = move |f: Sprecher| {
         view! {
@@ -89,7 +103,6 @@ pub fn QuestSzene(
             </div>
         }
     };
-    let beschriftung = move || if !ende && nr.get() + 1 >= texte.len() { "Los geht’s" } else { "Weiter" };
 
     view! {
         <div class="pw-szene" role="region" aria-label=if ende { "Ende der Station" } else { "Anfang der Station" }>
@@ -102,13 +115,18 @@ pub fn QuestSzene(
                 }
             }}
             <div class="pw-szene-knoepfe">
-                {if auto {
+                {move || if von_allein.get() {
                     view! { <div class="pw-gleich">"Gleich geht es weiter …"</div> }.into_any()
                 } else {
                     view! {
-                        <button class="pw-btn pw-weiter pw-ruft" on:click=move |_| weiter()>
-                            {beschriftung}
-                            " "
+                        <button
+                            data-tutor="knopf:los"
+                            class=move || {
+                                if hilfe.get() { "pw-btn pw-weiter pw-knopf-hilfe" } else { "pw-btn pw-weiter pw-ruft" }
+                            }
+                            on:click=move |_| weiter()
+                        >
+                            "Los geht’s "
                             <span aria-hidden="true">"▶"</span>
                         </button>
                     }
@@ -118,6 +136,7 @@ pub fn QuestSzene(
                     "Pause"
                 </button>
             </div>
+            {move || hilfe.get().then(|| view! { <Hinweis ziele=vec!["knopf:los".into()] hand=true am_rand=true /> })}
         </div>
     }
 }

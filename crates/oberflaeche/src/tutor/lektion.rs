@@ -2,26 +2,29 @@
 
 use std::cell::{Cell, RefCell};
 
+use leptos::html::Div;
 use leptos::prelude::*;
 use pw_kern::abweg::{Abweg, abweg};
 use pw_kern::bedingungen::erfuellt;
 use pw_kern::lektionen::lektion as finde_lektion;
 use pw_kern::profil::Profil;
 use pw_kern::quests::{fuelle, quest_fuer};
-use pw_kern::sprechtexte::GUT_GEMACHT;
+use pw_kern::sprechtexte::{GUT_GEMACHT, KNOPF_ERKLAERUNG};
 use pw_kern::store::{self, mit};
 use pw_kern::typen::{Buehne, Ereignis, EreignisTyp, Lektion, Quest, Satz, Sprecher};
-use pw_kern::weg::{folge_vorhanden, quest_fertig, vorher_in_quest};
+use pw_kern::weg::{folge_vorhanden, knopf_noch_neu, quest_fertig, vorher_in_quest};
 use web_sys::{Event, KeyboardEvent, MouseEvent};
 
 use super::figur::Fernseher;
-use super::hinweis::Hinweis;
+use super::hinweis::{Hinweis, knopf_hilfe};
 use super::quest_szene::QuestSzene;
 use super::sprache::{self, Warten, sprich, sprich_und_warte, spricht_gerade};
+use super::warten::WarteText;
+use super::zeiger;
 use crate::buehnen::Spiel;
 use crate::desktop::Desktop;
 use crate::helfer::{Geteilt, Wecker, frisch, geteilt, lausche_hier, trifft, wecker};
-use crate::menue::{MenueKnopf, menue_offen};
+use crate::menue::{MenueKnopf, angehalten, menue_offen};
 use crate::zustand::{markiere_erledigt, merke_letzte, waehle};
 
 const IDLE_MS: u32 = 60_000;
@@ -29,14 +32,14 @@ const IDLE_OHNE_KLICK_MS: u32 = 45_000;
 const GUT_MS: u32 = 1000;
 const WEITER_MS: u32 = 3000;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum Phase {
     Intro,
     Schritt,
     Erfolg,
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 struct Stand {
     /// zählt hoch, wenn die Aufgabe von vorn beginnt
     bau: u32,
@@ -71,7 +74,7 @@ impl Stand {
     }
 }
 
-/// Was ein Klick auf „Weiter“ tut
+/// Wie es weitergeht, von allein oder mit „Los geht’s“
 #[derive(Clone, Copy, PartialEq)]
 enum Tat {
     Intro(usize),
@@ -90,9 +93,10 @@ struct Lage {
     /// Die Schluss-Szene der Station läuft
     szene: bool,
     letzter_posten: bool,
-    /// Beschriftung des Weiter-Knopfs
-    weiter: Option<(&'static str, Tat)>,
-    /// Geht von allein weiter, so viele ms nach dem Vorlesen (nur bei Lektionen ohne Klick)
+    weiter: Option<Tat>,
+    /// „Los geht’s“ vor der Übung ist der einzige Knopf in einem Gespräch, alles andere läuft von allein weiter.
+    los_knopf: bool,
+    /// Geht von allein weiter, so viele ms nach dem Vorlesen
     auto: Option<(Tat, u32)>,
 }
 
@@ -112,6 +116,8 @@ struct Ablauf {
     lektion: Lektion,
     quest: Option<&'static Quest>,
     naechste: Option<&'static str>,
+    /// Ende der letzten Aufgabe ohne Klicken: Hier muss zum ersten Mal unten rechts geklickt werden.
+    knopf_neu: bool,
     profil: Memo<Profil>,
     stand: ArcRwSignal<Stand>,
     stumm: Cell<bool>,
@@ -138,6 +144,10 @@ impl Ablauf {
     fn neu(roh: &'static Lektion, profil: Memo<Profil>) -> Geteilt<Self> {
         let lektion = mit_ueberleitung(roh);
         let quest = quest_fuer(&lektion.id);
+        let naechste = folge_vorhanden(&lektion.id);
+        let knopf_neu = lektion.ohne_klick
+            && naechste.and_then(finde_lektion).is_some_and(|n| !n.ohne_klick)
+            && profil.with_untracked(|p| knopf_noch_neu(&p.erledigt));
         let nr = LAEUFT.with(|l| {
             l.set(l.get() + 1);
             l.get()
@@ -145,7 +155,8 @@ impl Ablauf {
         geteilt(Self {
             nr,
             quest,
-            naechste: folge_vorhanden(&lektion.id),
+            naechste,
+            knopf_neu,
             profil,
             stand: ArcRwSignal::new(Stand::anfang(&lektion, 0)),
             stumm: Cell::new(false),
@@ -296,6 +307,9 @@ impl Ablauf {
         if let Some(u) = l.ueberleitung.as_ref().filter(|_| !gleiche_quest) {
             p.push(Posten::Satz(u.clone()));
         }
+        if self.knopf_neu {
+            p.push(Posten::Satz(Satz { sprecher: Sprecher::Ilona, text: KNOPF_ERKLAERUNG.into() }));
+        }
         if matches!(p.last(), None | Some(Posten::Szene)) {
             let text = if self.naechste.is_some() {
                 "Wie geht es weiter? Wir können gleich weitermachen, oder du machst erst eine Pause."
@@ -322,6 +336,7 @@ impl Ablauf {
             szene: false,
             letzter_posten: false,
             weiter: None,
+            los_knopf: false,
             auto: None,
         };
         let sagt = |lage: &mut Lage, sprecher: Sprecher, text: &str| {
@@ -332,18 +347,15 @@ impl Ablauf {
             Phase::Intro => {
                 let i = &l.intro[s.intro];
                 sagt(&mut lage, i.sprecher, &i.text);
-                lage.weiter = Some(if s.intro + 1 >= l.intro.len() {
-                    ("Los geht’s", Tat::Loslegen)
-                } else {
-                    ("Weiter", Tat::Intro(s.intro + 1))
-                });
+                lage.los_knopf = s.intro + 1 >= l.intro.len();
+                lage.weiter = Some(if lage.los_knopf { Tat::Loslegen } else { Tat::Intro(s.intro + 1) });
             }
             Phase::Schritt => {
                 let sch = &l.schritte[s.schritt];
                 if let Some(e) = sch.einwurf.as_ref().filter(|_| !s.einwurf_gesehen && !s.gut) {
                     lage.zeigt_einwurf = true;
                     sagt(&mut lage, e.sprecher, &e.text);
-                    lage.weiter = Some(("Weiter", Tat::EinwurfGesehen));
+                    lage.weiter = Some(Tat::EinwurfGesehen);
                 } else {
                     sagt(&mut lage, sch.sprecher, if s.gut { GUT_GEMACHT } else { &sch.text });
                 }
@@ -357,13 +369,14 @@ impl Ablauf {
                 }
                 lage.letzter_posten = i + 1 == posten.len();
                 if !lage.letzter_posten {
-                    lage.weiter = Some(("Weiter", Tat::Erfolg(i + 1)));
+                    lage.weiter = Some(Tat::Erfolg(i + 1));
                 }
             }
         }
-        if l.ohne_klick && !lage.szene {
+        if !lage.szene {
             lage.auto = match lage.weiter {
-                Some((_, tat)) => Some((tat, 1500)),
+                // Nur vor der Übung wartet „Los geht’s“ (außer bei Lektionen ohne Klick).
+                Some(tat) => (l.ohne_klick || !lage.los_knopf).then_some((tat, 1500)),
                 None if lage.letzter_posten && self.kette(s) => Some((Tat::NaechsteLektion, WEITER_MS)),
                 None => None,
             };
@@ -382,6 +395,25 @@ enum Modus {
     Gleich,
     Hoeren,
     Wahl,
+}
+
+/// Ändert sich etwas davon, wird (neu) vorgelesen.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+struct Anlass {
+    stand: Stand,
+    wieder: u32,
+    laut: bool,
+    szene: bool,
+    angehalten: bool,
+}
+
+/// Was auf der gesperrten Übungsfläche steht
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct Sperrtext {
+    /// Mit Balken, erste Zeile fett: Es wird gerade gesprochen oder gelesen.
+    wartet: bool,
+    oben: String,
+    unten: &'static str,
 }
 
 /// Klicks neben die Übung lassen den Cursor, wo er ist: Sonst ginge z. B. das Namensfeld beim Umbenennen zu.
@@ -471,7 +503,7 @@ pub fn LektionAnsicht(
     };
     let tue = StoredValue::new_local(tue);
     let weiter = move |_: MouseEvent| {
-        if let Some((_, tat)) = lage.with_untracked(|l| l.weiter) {
+        if let Some(tat) = lage.with_untracked(|l| l.weiter) {
             tue.with_value(|f| f(tat));
         }
     };
@@ -488,27 +520,31 @@ pub fn LektionAnsicht(
     };
 
     // ---------- Vorlesen bei jedem Wechsel des Textes (und ggf. automatisch weiter) ----------
+    // Zählt „Noch mal vorlesen“, während es von allein weiterginge: Dann beginnt auch das Warten neu.
+    let wieder = RwSignal::new(0u32);
     let anlass = Memo::new(move |_| {
         let s = Stand { hilfe: 0, idle: false, quest_ende: false, ..stand.get() };
-        (s, vorlesen.get(), szene.get())
+        Anlass { stand: s, wieder: wieder.get(), laut: vorlesen.get(), szene: szene.get(), angehalten: angehalten() }
     });
     let abweg_text = Memo::new(move |_| abweg.with(|a| a.as_ref().map(|a| a.text.clone()).unwrap_or_default()));
     let warten = geteilt(RefCell::new(None::<Warten>));
     let warten1 = warten.clone();
-    Effect::new(move |alt: Option<((Stand, bool, bool), String)>| {
+    Effect::new(move |alt: Option<(Anlass, String)>| {
         let (anlass, abweg) = (anlass.get(), abweg_text.get());
-        let (_, laut, szene) = anlass;
+        let Anlass { laut, szene, angehalten, .. } = anlass;
         let (alter_anlass, alter_abweg) = alt.unzip();
         if alter_anlass != Some(anlass) {
             drop(warten1.replace(None));
             let l = lage.get_untracked();
             if szene {
                 // Die Szene spricht selbst.
+            } else if angehalten {
+                sprache::stoppe();
             } else if let (false, Some((tat, ms))) = (l.text.is_empty(), l.auto) {
                 let fertig = move || {
                     tue.try_with_value(|f| f(tat));
                 };
-                warten1.replace(Some(sprich_und_warte(&l.text, l.figur, ms, fertig)));
+                warten1.replace(Some(sprich_und_warte(&l.text, l.figur, laut, ms, fertig)));
             } else if laut && !l.text.is_empty() {
                 sprich(&[&l.text], l.figur);
             } else {
@@ -549,32 +585,87 @@ pub fn LektionAnsicht(
         Some(spiel) => view! { <Spiel spiel=spiel name=profil.with_untracked(|p| p.name.clone()) /> }.into_any(),
         None => view! { <Desktop /> }.into_any(),
     };
-    let knopfname = move || lage.with(|l| l.weiter.map_or("Weiter", |(name, _)| name));
+    let sperrtext = Memo::new(move |_| {
+        let (modus, spricht) = (modus.get(), spricht_gerade());
+        let wer = || {
+            let f = if abweg_text.with(String::is_empty) { lage.with(|l| l.figur) } else { Sprecher::Ilona };
+            format!("{} spricht.", f.name())
+        };
+        let (wartet, oben, unten) = match modus {
+            Modus::Knopf if spricht => (true, wer(), "Danach klick auf „Los geht’s“. ▶"),
+            Modus::Wahl if spricht => (true, wer(), "Danach geht es rechts weiter. ▶"),
+            Modus::Knopf => (false, "Hier geht es gleich weiter.".into(), "Klick erst rechts auf „Los geht’s“. ▶"),
+            Modus::Wahl => (false, "Rechts kannst du wählen, wie es weitergeht. ▶".into(), ""),
+            Modus::Hoeren | Modus::Gleich if !vorlesen.get() => {
+                (true, "Lies in Ruhe.".into(), "Gleich geht es weiter.")
+            }
+            Modus::Gleich => (true, wer(), "Gleich bist du dran."),
+            Modus::Hoeren => (true, wer(), "Gleich geht es weiter."),
+            Modus::Nichts | Modus::Dran => return None,
+        };
+        Some(Sperrtext { wartet, oben, unten })
+    });
+    let zeige_sperrtext = |t: Option<Sperrtext>| {
+        let Sperrtext { wartet, oben, unten } = t?;
+        let umbruch = (!unten.is_empty()).then(|| view! { <br /> });
+        Some(if wartet {
+            view! { <WarteText><b>{oben}</b>{umbruch}{unten}</WarteText> }.into_any()
+        } else {
+            view! { <div class="pw-lock-text">{oben}{umbruch}{unten}</div> }.into_any()
+        })
+    };
     let sperre = move || {
         gesperrt.get().then(|| {
-            let text = move || {
-                Some(match modus.get() {
-                    Modus::Knopf => {
-                        view! {
-                            "Hier geht es gleich weiter."
-                            <br />
-                            {format!("Klick erst rechts auf „{}“. ▶", knopfname())}
-                        }
-                            .into_any()
-                    }
-                    Modus::Hoeren | Modus::Gleich => "Hör erst zu …".into_any(),
-                    Modus::Wahl => "Rechts kannst du wählen, wie es weitergeht. ▶".into_any(),
-                    Modus::Nichts | Modus::Dran => return None,
-                })
-                .map(|t| view! { <div class="pw-lock-text">{t}</div> })
+            // Nach der Übung bleibt das Ergebnis farbig, damit man sich daran freuen kann.
+            let klasse = move || {
+                let grau = if phase.get() == Phase::Erfolg { "" } else { " pw-lock-grau" };
+                let wartet = matches!(modus.get(), Modus::Hoeren | Modus::Gleich);
+                format!("pw-lock{grau}{}", if wartet { " pw-lock-wartet" } else { "" })
             };
             view! {
-                <div class="pw-lock" on:mousedown=fokus_lassen>
-                    {text}
+                <div class=klasse on:mousedown=fokus_lassen>
+                    {frisch(
+                        // Bei jedem neuen Text beginnt der Balken von vorn.
+                        move || (sperrtext.get(), anlass.get(), abweg_text.get()),
+                        move |(t, _, _)| zeige_sperrtext(t),
+                    )}
                 </div>
             }
         })
     };
+
+    // ---------- Freigabe ----------
+    let flaeche_ref = NodeRef::<Div>::new();
+    let jetzt_du = RwSignal::new(false);
+    let war_gesperrt = geteilt(Cell::new(false));
+    let (zeig, hol, weg) = (wecker(), wecker(), wecker());
+    let freigabe = Memo::new(move |_| (gesperrt.get(), modus.get() == Modus::Dran, stand.get().schritt));
+    Effect::new(move |_| {
+        let (gesperrt, bereit, _) = freigabe.get();
+        [&zeig, &hol, &weg].iter().for_each(|w| w.halt());
+        if gesperrt {
+            war_gesperrt.set(true);
+        }
+        zeiger::halte_zurueck(bereit);
+        if !bereit {
+            return jetzt_du.set(false);
+        }
+        // Kurz warten: Am Anfang eines Schritts beginnt das Vorlesen erst einen Augenblick später und sperrt dann wieder.
+        let war = war_gesperrt.clone();
+        zeig.stelle(80, move || {
+            if war.replace(false) {
+                jetzt_du.set(true);
+            }
+        });
+        // Liegt die Maus schon auf dem Richtigen, zählt das nach einem kurzen Moment.
+        hol.stelle(600, move || {
+            if let Some(f) = flaeche_ref.get_untracked() {
+                zeiger::nachholen(&f);
+            }
+        });
+        weg.stelle(1900, move || jetzt_du.set(false));
+    });
+    on_cleanup(|| zeiger::halte_zurueck(false));
 
     // ---------- Rechte Seite ----------
     let namensfeld_offen = waehle(|s| s.renaming_id.is_some());
@@ -600,15 +691,21 @@ pub fn LektionAnsicht(
             }
             Modus::Knopf => view! {
                 <div class="pw-dran pw-dran-knopf" role="status">
-                    "Lies in Ruhe. Dann klick unten auf "
-                    <b>{move || format!("„{}“", knopfname())}</b>
+                    {move || match (spricht_gerade(), vorlesen.get()) {
+                        (true, _) => "Hör erst zu. Dann klick",
+                        (_, true) => "Klick jetzt",
+                        _ => "Lies in Ruhe. Dann klick",
+                    }}
+                    " unten auf "
+                    <b>"„Los geht’s“"</b>
                     "."
                     <span aria-hidden="true" class="pw-dran-pfeil">"▼"</span>
                 </div>
             }
             .into_any(),
             Modus::Gleich => hoeren("Hör erst zu. Gleich bist du dran."),
-            Modus::Hoeren => hoeren("Hör zu. Es geht von allein weiter."),
+            Modus::Hoeren if vorlesen.get() => hoeren("Hör zu. Es geht von allein weiter."),
+            Modus::Hoeren => hoeren("Lies in Ruhe. Es geht von allein weiter."),
             Modus::Nichts | Modus::Wahl => ().into_any(),
         }
     };
@@ -670,22 +767,33 @@ pub fn LektionAnsicht(
         Some(view! { <button class="pw-btn pw-sec" on:click=mehr>{name}</button> })
     };
     // Geht es von allein weiter, gibt es keinen Weiter-Knopf – er würde nur zum Klicken verleiten.
-    let hat_weiter = Memo::new(move |_| lage.with(|l| l.weiter.is_some() && l.auto.is_none()));
+    let hat_weiter = Memo::new(move |_| lage.with(|l| l.los_knopf && l.auto.is_none()));
     let geht_allein = Memo::new(move |_| lage.with(|l| l.auto.is_some()));
+    let naechste = a.naechste;
+    let knopf_neu = a.knopf_neu;
+    let naechste_knopf =
+        Memo::new(move |_| naechste.is_some() && letzter_posten.get() && !szene.get() && !geht_allein.get());
+    // Erster Knopf überhaupt: nach der Erklärung sofort groß, mit Goldrand und zeigender Hand
+    let zeige_knopf = Memo::new(move |_| knopf_neu && naechste_knopf.get() && !spricht_gerade());
+    // Später hilft die Hand erst, wenn jemand den Knopf eine Weile nicht findet.
+    let sucht_knopf =
+        Memo::new(move |_| !angehalten() && !zeige_knopf.get() && (hat_weiter.get() || naechste_knopf.get()));
+    let gesagt = Memo::new(move |_| lage.with(|l| l.text.clone()));
+    let hilfe_zum_knopf = knopf_hilfe(sucht_knopf, gesagt, vorlesen);
+    let hand_am_knopf = Memo::new(move |_| (zeige_knopf.get() || hilfe_zum_knopf.get()) && !angehalten());
     let weiter_knopf = move || {
         hat_weiter.get().then(|| {
-            let klasse =
-                move || if modus.get() == Modus::Knopf { "pw-btn pw-weiter pw-ruft" } else { "pw-btn pw-weiter" };
+            let klasse = move || {
+                if hilfe_zum_knopf.get() { "pw-btn pw-weiter pw-knopf-hilfe" } else { "pw-btn pw-weiter pw-ruft" }
+            };
             view! {
-                <button class=klasse on:click=weiter>
-                    {knopfname}
-                    " "
+                <button data-tutor="knopf:los" class=klasse on:click=weiter>
+                    "Los geht’s "
                     <span aria-hidden="true">"▶"</span>
                 </button>
             }
         })
     };
-    let naechste = a.naechste;
     let von_vorn = StoredValue::new_local(von_vorn);
     let nochmal = move |name: &'static str| {
         view! {
@@ -702,7 +810,19 @@ pub fn LektionAnsicht(
                         .filter(|_| !geht_allein.get())
                         .map(|id| {
                             view! {
-                                <button class="pw-btn pw-ruft" on:click=move |_| on_lektion.run(id.into())>
+                                <button
+                                    data-tutor="knopf:naechste"
+                                    class=move || {
+                                        if zeige_knopf.get() {
+                                            "pw-btn pw-knopf-neu"
+                                        } else if hilfe_zum_knopf.get() {
+                                            "pw-btn pw-knopf-hilfe"
+                                        } else {
+                                            "pw-btn pw-ruft"
+                                        }
+                                    }
+                                    on:click=move |_| on_lektion.run(id.into())
+                                >
                                     "Weiter zur nächsten Aufgabe"
                                 </button>
                             }
@@ -720,6 +840,9 @@ pub fn LektionAnsicht(
     };
     let hat_text = Memo::new(move |_| vorlesen.get() && lage.with(|l| !l.text.is_empty()));
     let lies_vor = move |_| {
+        if geht_allein.get_untracked() {
+            return wieder.update(|n| *n += 1);
+        }
         let l = lage.get_untracked();
         let tipp = if zeigt_tipp.get_untracked() { tipp.get_untracked() } else { String::new() };
         sprich(&[&l.text, &tipp], l.figur);
@@ -747,8 +870,12 @@ pub fn LektionAnsicht(
 
     view! {
         <div class="pw-lektion">
-            <div class=move || if modus.get() == Modus::Dran { "pw-desk pw-desk-dran" } else { "pw-desk" }>
+            <div
+                node_ref=flaeche_ref
+                class=move || if modus.get() == Modus::Dran { "pw-desk pw-desk-dran" } else { "pw-desk" }
+            >
                 {frisch(move || stand.get().bau, flaeche)} {sperre}
+                {move || jetzt_du.get().then(|| view! { <div class="pw-jetzt" aria-hidden="true">"Jetzt du!"</div> })}
             </div>
 
             <aside class="pw-panel" on:mousedown=fokus_lassen on:click=rechts_geklickt>
@@ -831,6 +958,15 @@ pub fn LektionAnsicht(
                 move || zeige_auf.get(),
                 move |z| z.map(|(_, ziele)| view! { <Hinweis ziele=ziele hand=hand /> }),
             )}
+
+            {move || {
+                hand_am_knopf
+                    .get()
+                    .then(|| {
+                        let ziele = ["knopf:los", "knopf:naechste"].map(String::from).to_vec();
+                        view! { <Hinweis ziele=ziele hand=true am_rand=true /> }
+                    })
+            }}
 
             {move || {
                 let quest = quest.filter(|_| szene.get())?;

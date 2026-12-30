@@ -125,9 +125,13 @@ pub fn Zeigen() -> impl IntoView {
 
     let gezeigt = move |id: &'static str| {
         let mut liste = gesehen.get_untracked();
+        // Schon gefunden, z. B. in der „Gut gemacht!“-Pause: noch einmal melden, sonst käme die Anleitung nicht weiter.
+        if liste.contains(&id) {
+            return emit(Ereignis::gezeigt(id));
+        }
         // Andere Bilder bleiben still: Es gibt nur für das gesuchte Bild Wackeln und Stern.
         let gesucht = REIHENFOLGE.iter().find(|g| g.iter().any(|x| !liste.contains(x)));
-        if !gesucht.is_some_and(|g| g.contains(&id)) || liste.contains(&id) {
+        if !gesucht.is_some_and(|g| g.contains(&id)) {
             return;
         }
         liste.push(id);

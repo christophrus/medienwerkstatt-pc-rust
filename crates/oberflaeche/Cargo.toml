@@ -20,7 +20,7 @@ version = "0.3"
 features = [
     "Blob", "BlobPropertyBag", "CssStyleDeclaration", "DomRect", "Element", "Event", "EventTarget", "File", "FileList",
     "HtmlAnchorElement", "HtmlAudioElement", "HtmlDialogElement", "HtmlElement", "HtmlInputElement", "HtmlMediaElement", "HtmlTextAreaElement",
-    "KeyboardEvent", "Location", "MediaQueryList", "MouseEvent", "Node", "NodeList", "Performance", "PointerEvent", "ScrollBehavior",
-    "ScrollToOptions", "SpeechSynthesis", "SpeechSynthesisErrorCode", "SpeechSynthesisErrorEvent", "SpeechSynthesisUtterance",
+    "KeyboardEvent", "Location", "MediaQueryList", "MouseEvent", "MouseEventInit", "Node", "NodeList", "Performance", "PointerEvent", "PointerEventInit", "ScrollBehavior",
+    "ScrollToOptions", "SpeechSynthesis", "SpeechSynthesisErrorCode", "SpeechSynthesisErrorEvent", "SpeechSynthesisEvent", "SpeechSynthesisUtterance",
     "SpeechSynthesisVoice", "Storage", "Url", "Window",
 ]

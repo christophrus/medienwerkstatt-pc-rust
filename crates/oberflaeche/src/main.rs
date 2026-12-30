@@ -19,6 +19,7 @@ fn main() {
     plattform::starte();
     zustand::verbinde();
     tutor::sprache::starte();
+    tutor::zeiger::starte();
     let wurzel = document().get_element_by_id("root").expect("index.html hat #root").unchecked_into();
     // `nur-desktop` zeigt nur den simulierten Desktop (zum Testen ohne Tutor).
     if plattform::startparameter().contains("nur-desktop") {

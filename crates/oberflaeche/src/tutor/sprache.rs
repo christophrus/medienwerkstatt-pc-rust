@@ -14,11 +14,10 @@ use pw_kern::typen::Sprecher;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 use web_sys::{
-    Event, HtmlAudioElement, SpeechSynthesis, SpeechSynthesisErrorCode, SpeechSynthesisErrorEvent,
+    Event, HtmlAudioElement, SpeechSynthesis, SpeechSynthesisErrorCode, SpeechSynthesisErrorEvent, SpeechSynthesisEvent,
     SpeechSynthesisUtterance, SpeechSynthesisVoice,
 };
 
-use crate::menue::menue_offen;
 use crate::helfer::{Lauscher, Wecker, lausche};
 
 const WEIBLICH: [&str; 11] = [
@@ -48,6 +47,8 @@ struct Zentrale {
     satz: RefCell<Option<(SpeechSynthesisUtterance, Vec<Lauscher>)>>,
     /// Name aus dem Profil: Texte mit {name} kommen hier schon gefüllt an, die Aufnahme sagt den Namen nicht.
     name: RefCell<String>,
+    /// Wie weit der aktuelle Text ist (0 bis 1)
+    stand: RefCell<Option<Box<dyn Fn() -> f64>>>,
 }
 
 thread_local! {
@@ -95,6 +96,15 @@ fn setze_spricht(wert: bool) {
     if SPRICHT.get_untracked() != wert {
         SPRICHT.set(wert);
     }
+}
+
+/// Wie weit der aktuelle Text ist (0 bis 1), für den Balken auf der gesperrten Übungsfläche
+pub fn sprech_stand() -> f64 {
+    Z.with(|z| z.stand.borrow().as_ref().map_or(0.0, |f| f()))
+}
+
+fn setze_stand(f: impl Fn() -> f64 + 'static) {
+    drop(Z.with(|z| z.stand.replace(Some(Box::new(f)))));
 }
 
 // ---------- Protokoll (zum Nachsehen, wenn die Stimme hakt: Startparameter --sprachlog) ----------
@@ -216,6 +226,18 @@ pub fn stoppe() {
     abbrechen();
 }
 
+/// Nummer des neuesten Sprechwunschs, für [`stoppe_nur`]
+pub fn auftrag() -> u32 {
+    Z.with(|z| z.auftrag.get())
+}
+
+/// Verstummt nur, wenn seitdem niemand anderes etwas sagen wollte.
+pub fn stoppe_nur(auftrag: u32) {
+    if ist_aktuell(auftrag) {
+        stoppe();
+    }
+}
+
 /// Tonquellen für alle Teile, oder `None`, wenn auch nur einer fehlt (sonst wechselt mittendrin die Stimme).
 fn finde_aufnahmen(teile: &[String], figur: Sprecher) -> Option<Vec<String>> {
     let name = Z.with(|z| z.name.borrow().clone());
@@ -243,6 +265,7 @@ fn sprich_mit(teile: &[&str], figur: Sprecher, am_ende: Option<AmEnde>) -> bool 
         return false;
     }
     abbrechen();
+    setze_stand(|| 0.0);
     // Schon sperren, solange die Stimmen laden – danach richtig sprechen.
     setze_spricht(true);
     let lauf = Rc::new(Lauf {
@@ -300,6 +323,11 @@ impl Lauf {
             return self.aufnahme_zu_ende("Fehler");
         };
         let n = quellen.len();
+        let a = audio.clone();
+        setze_stand(move || {
+            let teil = if a.duration() > 0.0 { a.current_time() / a.duration() } else { 0.0 };
+            (i as f64 + teil) / n as f64
+        });
         let (l1, l2, l3, l4) = (self.clone(), self.clone(), self.clone(), self);
         let hoerer = vec![
             lausche(&audio, "playing", false, move |_: Event| {
@@ -380,12 +408,23 @@ impl Lauf {
         u.set_rate(0.9);
         u.set_pitch(hoehe);
         let t0 = Date::now();
+        // Manche Stimmen melden jedes Wort, sonst wird die Dauer geschätzt.
+        let (beginn, zeichen) = (Rc::new(Cell::new(None::<f64>)), Rc::new(Cell::new(None::<u32>)));
+        let (beginn1, zeichen1) = (beginn.clone(), zeichen.clone());
+        let laenge = self.text.encode_utf16().count() as f64;
+        setze_stand(move || match (beginn.get(), zeichen.get()) {
+            (None, _) => 0.0,
+            (_, Some(z)) => f64::from(z) / laenge,
+            (Some(b), None) => ((Date::now() - b) / (laenge * 75.0)).min(0.95),
+        });
         let (l1, l2, l3, l4, l5) = (self.clone(), self.clone(), self.clone(), self.clone(), self.clone());
         let hoerer = vec![
             lausche(&u, "start", false, move |_: Event| {
                 l1.gestartet.set(true);
+                beginn1.set(Some(Date::now()));
                 protokoll(format!("Start nach {} ms", Date::now() - t0), &l1.kurz);
             }),
+            lausche(&u, "boundary", false, move |e: SpeechSynthesisEvent| zeichen1.set(Some(e.char_index()))),
             lausche(&u, "end", false, move |_: Event| l2.stimme_zu_ende("Meldung")),
             lausche(&u, "error", false, move |e: SpeechSynthesisErrorEvent| {
                 protokoll(format!("Fehler: {:?}", e.error()), &l3.kurz);
@@ -449,13 +488,19 @@ impl Lauf {
 
 // ---------- Vorlesen und danach von allein weiter ----------
 
-/// Für Menschen, die noch nicht klicken können: Text vorlesen und `nach_ms` danach `fertig` aufrufen.
-/// Wird wirklich gesprochen, geht es nach dem Satzende weiter; sonst nach der Lesezeit (Textlänge × 60 ms + 2 s).
+/// Gespräche laufen von allein weiter: Text (ggf. vorlesen) und `nach_ms` danach `fertig` aufrufen.
+/// Wird wirklich gesprochen, geht es nach dem Satzende weiter; sonst nach der Lesezeit (Textlänge × 90 ms + 2 s).
 /// Der Rückgabewert bricht das Warten ab, sobald er weggeworfen wird.
 #[must_use]
-pub fn sprich_und_warte(text: &str, figur: Sprecher, nach_ms: u32, fertig: impl FnOnce() + 'static) -> Warten {
+pub fn sprich_und_warte(
+    text: &str,
+    figur: Sprecher,
+    vorlesen: bool,
+    nach_ms: u32,
+    fertig: impl FnOnce() + 'static,
+) -> Warten {
     let zeichen = text.chars().count() as u32;
-    let lesezeit = f64::from(zeichen * 60 + 2000);
+    let lesezeit = f64::from(zeichen * 90 + 2000);
     let beginn = Date::now();
     let w = Rc::new(WartenInnen {
         timer: Wecker::default(),
@@ -463,6 +508,13 @@ pub fn sprich_und_warte(text: &str, figur: Sprecher, nach_ms: u32, fertig: impl 
         erledigt: Cell::new(false),
         fertig: RefCell::new(Some(Box::new(fertig))),
     });
+    let lies = move || setze_stand(move || (Date::now() - beginn) / lesezeit);
+    if !vorlesen {
+        stoppe();
+        w.nach(lesezeit as u32);
+        lies();
+        return Warten(w);
+    }
     // Sicherheitsnetz: z. B. wenn „Noch mal vorlesen“ diesen Satz ersetzt hat und sein Ende nie kommt
     let w1 = w.clone();
     w.netz.stelle(zeichen * 130 + 8000, move || w1.nach(nach_ms));
@@ -475,11 +527,13 @@ pub fn sprich_und_warte(text: &str, figur: Sprecher, nach_ms: u32, fertig: impl 
                 w2.nach(nach_ms);
             } else {
                 w2.nach((lesezeit - (Date::now() - beginn)).max(0.0) as u32);
+                lies();
             }
         })),
     );
     if !geht {
         w.nach(lesezeit as u32);
+        lies();
     }
     Warten(w)
 }
@@ -497,16 +551,9 @@ impl WartenInnen {
             return;
         }
         self.netz.halt();
-        self.stelle(ms);
-    }
-
-    fn stelle(self: &Rc<Self>, ms: u32) {
+        setze_stand(|| 1.0);
         let w = self.clone();
         self.timer.stelle(ms, move || {
-            if menue_offen() {
-                // Im Menü wird gewartet.
-                return w.stelle(300);
-            }
             let f = w.fertig.take();
             if let Some(f) = f {
                 f();

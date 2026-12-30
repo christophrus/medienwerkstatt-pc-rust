@@ -24,6 +24,11 @@ pub fn menue_offen() -> bool {
     LAGE.get_untracked() != Lage::Zu
 }
 
+/// Wie [`menue_offen`], aber mit Benachrichtigung: Solange das Menü offen ist, wartet das Gespräch.
+pub fn angehalten() -> bool {
+    LAGE.get() != Lage::Zu
+}
+
 pub fn oeffne_einstellungen() {
     LAGE.set(Lage::Einstellungen);
 }

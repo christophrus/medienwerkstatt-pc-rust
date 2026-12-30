@@ -31,6 +31,11 @@ pub fn vorher_in_quest(id: &str) -> Option<&'static str> {
     i.checked_sub(1).map(|i| ids[i])
 }
 
+/// Noch keine Aufgabe geschafft, in der man „Los geht’s“ klicken muss? Dann wird der Knopf unten rechts erklärt.
+pub fn knopf_noch_neu(erledigt: &[String]) -> bool {
+    !erledigt.iter().filter_map(|id| lektion(id)).any(|l| !l.ohne_klick)
+}
+
 pub fn quest_fertig(q: &Quest, erledigt: &[String]) -> bool {
     !q.lektionen.is_empty() && q.lektionen.iter().all(|id| erledigt.contains(id))
 }
